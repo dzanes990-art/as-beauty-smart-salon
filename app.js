@@ -79,11 +79,36 @@ async function showDashboard() {
       getCount('bookings'),
       getCount('services'),
       getCount('offers', q => q
-        .eq('is_active', true)
+        .eq('active', true)
         .lte('start_date', today)
         .gte('end_date', today)),
       getCount('loyalty_cards')
     ]);
+
+    const { data: bookingList, error: bookingError } =
+      await supabase
+        .from('bookings')
+        .select('id, booking_date, start_time, end_time, status')
+        .order('booking_date', { ascending: false })
+        .limit(20);
+
+    if (bookingError) throw bookingError;
+
+    const statusNames = {
+      pending: 'قيد الانتظار',
+      confirmed: 'مؤكد',
+      completed: 'مكتمل',
+      cancelled: 'ملغى'
+    };
+
+    const bookingRows = bookingList.map(b => `
+      <tr>
+        <td>${b.booking_date}</td>
+        <td>${b.start_time || '--'}</td>
+        <td>${b.end_time || '--'}</td>
+        <td>${statusNames[b.status] || b.status}</td>
+      </tr>
+    `).join('');
 
     document.getElementById('app').innerHTML = `
       <header class="topbar">
@@ -137,9 +162,31 @@ async function showDashboard() {
           </article>
         </section>
 
+        <h2 class="section-title">📅 آخر الحجوزات</h2>
+
+        <section class="dashboard-note">
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>البداية</th>
+                <th>النهاية</th>
+                <th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${bookingRows || `
+                <tr>
+                  <td colspan="4">لا توجد حجوزات حالياً</td>
+                </tr>
+              `}
+            </tbody>
+          </table>
+        </section>
+
         <section class="dashboard-note">
           <h3>AS BEAUTY</h3>
-          <p>جمالكِ يبدأ من هنا</p>
+          <p>جمالكِ يبدأ من هنا ♡</p>
           <p>تم الاتصال بقاعدة البيانات بنجاح.</p>
         </section>
       </main>
@@ -155,6 +202,6 @@ async function showDashboard() {
 
   } catch (error) {
     message.textContent =
-      'تعذر تحميل الإحصائيات: ' + error.message;
+      'تعذر تحميل لوحة الإدارة: ' + error.message;
   }
-}
+                }
