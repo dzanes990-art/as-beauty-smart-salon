@@ -198,6 +198,53 @@ if (serviceError) throw serviceError;
           </table>
         </section>
 
+<section class="dashboard-note">
+  <h3>＋ إنشاء حجز جديد</h3>
+
+  <form id="bookingForm">
+
+    <label>الزبونة</label>
+    <select id="bookingCustomer" required>
+      <option value="">اختاري الزبونة</option>
+      <option value="new">＋ إضافة زبونة جديدة</option>
+      ${customerList.map(c => `
+        <option value="${c.id}">
+          ${c.full_name} - ${c.phone}
+        </option>
+      `).join('')}
+    </select>
+
+    <div id="newCustomerFields" hidden>
+      <label>اسم الزبونة الجديدة</label>
+      <input id="newCustomerName" type="text">
+
+      <label>رقم الهاتف</label>
+      <input id="newCustomerPhone" type="tel">
+    </div>
+
+    <label>الخدمة</label>
+    <select id="bookingService" required>
+      <option value="">اختاري الخدمة</option>
+      ${serviceList.map(s => `
+        <option value="${s.id}">
+          ${s.name_ar} - ${s.price} دج (${s.duration_minutes} دقيقة)
+        </option>
+      `).join('')}
+    </select>
+
+    <label>تاريخ الحجز</label>
+    <input id="bookingDate" type="date" required>
+
+    <label>ساعة البداية</label>
+    <input id="bookingTime" type="time" required>
+
+    <label>ملاحظات</label>
+    <textarea id="bookingNotes"></textarea>
+
+    <button type="submit">تأكيد الحجز</button>
+  </form>
+</section>
+
         <section class="dashboard-note">
           <h3>AS BEAUTY</h3>
           <p>جمالكِ يبدأ من هنا ♡</p>
