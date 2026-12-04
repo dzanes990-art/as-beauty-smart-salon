@@ -92,7 +92,22 @@ async function showDashboard() {
         .limit(20);
 
     if (bookingError) throw bookingError;
+const { data: customerList, error: customerError } =
+  await supabase
+    .from('customers')
+    .select('id, full_name, phone')
+    .order('full_name');
 
+if (customerError) throw customerError;
+
+const { data: serviceList, error: serviceError } =
+  await supabase
+    .from('services')
+    .select('id, name_ar, price, duration_minutes')
+    .eq('is_active', true)
+    .order('name_ar');
+
+if (serviceError) throw serviceError;
     const statusNames = {
       pending: 'قيد الانتظار',
       confirmed: 'مؤكد',
