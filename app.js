@@ -316,24 +316,51 @@ document.getElementById('bookingForm').addEventListener('submit', async (e) => {
   
 // إنشاء حجز جديد عبر الدالة الآمنة
 async function createBooking(bookingData) {
-  const { data, error } = await supabase.functions.invoke(
-    'admin-create-booking',
-    {
-      body: bookingData
+  console.log('بيانات الحجز المرسلة:', bookingData);
+
+  try {
+    const { data, error } = await supabase.functions.invoke(
+      'admin-create-booking',
+      {
+        body: bookingData
+      }
+    );
+
+    if (error) {
+      console.error('Booking error:', error);
+
+      let details = error.message || 'خطأ غير معروف';
+
+      if (error.context) {
+        try {
+          const response = await error.context.json();
+          details = response.error || JSON.stringify(response);
+        } catch {
+          details = error.message;
+        }
+      }
+
+      alert('فشل إنشاء الحجز:\n' + details);
+      return null;
     }
-  );
 
-  if (error) {
-    console.error('Booking error:', error);
-    alert('تعذر إنشاء الحجز. تحقق من البيانات وحاول مجدداً.');
+    if (data?.error) {
+      console.error('Server error:', data);
+      alert('فشل إنشاء الحجز:\n' + data.error);
+      return null;
+    }
+
+    if (!data?.booking) {
+      alert('لم يرجع الخادم بيانات الحجز.');
+      return null;
+    }
+
+    alert('تم إنشاء الحجز بنجاح');
+    return data.booking;
+
+  } catch (err) {
+    console.error('Unexpected booking error:', err);
+    alert('حدث خطأ: ' + err.message);
     return null;
   }
-
-  if (data?.error) {
-    alert(data.error);
-    return null;
-  }
-
-  alert('تم إنشاء الحجز بنجاح');
-  return data.booking;
 }
