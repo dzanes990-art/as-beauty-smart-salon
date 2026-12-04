@@ -205,3 +205,26 @@ async function showDashboard() {
   }
   }
   
+// إنشاء حجز جديد عبر الدالة الآمنة
+async function createBooking(bookingData) {
+  const { data, error } = await supabase.functions.invoke(
+    'admin-create-booking',
+    {
+      body: bookingData
+    }
+  );
+
+  if (error) {
+    console.error('Booking error:', error);
+    alert('تعذر إنشاء الحجز. تحقق من البيانات وحاول مجدداً.');
+    return null;
+  }
+
+  if (data?.error) {
+    alert(data.error);
+    return null;
+  }
+
+  alert('تم إنشاء الحجز بنجاح');
+  return data.booking;
+}
