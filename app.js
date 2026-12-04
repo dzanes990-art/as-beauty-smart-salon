@@ -78,7 +78,7 @@ async function showDashboard() {
       getCount('bookings'),
       getCount('services'),
       getCount('offers', q => q
-        .eq('active', true)
+        .eq('is_active', true)
         .lte('start_date', today)
         .gte('end_date', today)),
       getCount('loyalty_cards')
