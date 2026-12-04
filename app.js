@@ -255,6 +255,53 @@ if (serviceError) throw serviceError;
 
     message.textContent = '';
 
+const bookingCustomer = document.getElementById('bookingCustomer');
+const newCustomerFields = document.getElementById('newCustomerFields');
+
+bookingCustomer.addEventListener('change', () => {
+  const isNew = bookingCustomer.value === 'new';
+  newCustomerFields.hidden = !isNew;
+
+  document.getElementById('newCustomerName').required = isNew;
+  document.getElementById('newCustomerPhone').required = isNew;
+});
+
+document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const customerValue = bookingCustomer.value;
+  const bookingData = {
+    service_id: document.getElementById('bookingService').value,
+    booking_date: document.getElementById('bookingDate').value,
+    start_time: document.getElementById('bookingTime').value,
+    notes: document.getElementById('bookingNotes').value
+  };
+
+  if (customerValue === 'new') {
+    bookingData.customer = {
+      full_name: document.getElementById('newCustomerName').value,
+      phone: document.getElementById('newCustomerPhone').value
+    };
+  } else {
+    bookingData.customer_id = customerValue;
+  }
+
+  const submitButton = e.target.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  submitButton.textContent = 'جارٍ إنشاء الحجز...';
+
+  try {
+    const result = await createBooking(bookingData);
+
+    if (result) {
+      await showDashboard();
+    }
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = 'تأكيد الحجز';
+  }
+});
+                                                        
     document.getElementById('logoutBtn')
       .addEventListener('click', async () => {
         await supabase.auth.signOut();
