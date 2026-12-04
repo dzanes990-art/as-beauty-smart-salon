@@ -1,4 +1,3 @@
-
 import { createClient } from
 'https://esm.sh/@supabase/supabase-js@2';
 
@@ -204,4 +203,5 @@ async function showDashboard() {
     message.textContent =
       'تعذر تحميل لوحة الإدارة: ' + error.message;
   }
-                }
+  }
+  
