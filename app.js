@@ -40,10 +40,16 @@ loginForm.addEventListener('submit', async (event) => {
         .eq('user_id', user.id)
         .maybeSingle();
 
-    if (adminError || !admin) {
-      await supabase.auth.signOut();
-      throw new Error('هذا الحساب ليس حساب إدارة معتمداً');
-    }
+    if (adminError) {
+  console.error('Admin check error:', adminError);
+  await supabase.auth.signOut();
+  throw new Error('خطأ في التحقق: ' + adminError.message);
+}
+
+if (!admin) {
+  await supabase.auth.signOut();
+  throw new Error('لم يتم العثور على حساب الإدارة لهذا المستخدم');
+}
 
     message.textContent = 'تم تسجيل الدخول بنجاح!';
 
