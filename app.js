@@ -404,7 +404,7 @@ async function createBooking(bookingData) {
   }
 }
 window.updateBookingStatus = async function(bookingId, newStatus) {
-  
+
   const { error } = await supabase
     .from('bookings')
     .update({ status: newStatus })
@@ -415,7 +415,24 @@ window.updateBookingStatus = async function(bookingId, newStatus) {
     return;
   }
 
-  alert('تم تحديث حالة الحجز بنجاح');
+  if (newStatus === 'completed') {
+
+    const { error: loyaltyError } = await supabase
+      .rpc('add_loyalty_stamp', {
+        p_booking_id: bookingId
+      });
+
+    if (loyaltyError) {
+      alert('تم إكمال الحجز، لكن تعذرت إضافة نقطة الولاء: ' + loyaltyError.message);
+      await showDashboard();
+      return;
+    }
+
+    alert('تم إكمال الحجز وإضافة زيارة إلى بطاقة الولاء بنجاح 💗');
+
+  } else {
+    alert('تم تحديث حالة الحجز بنجاح');
+  }
 
   await showDashboard();
 };
