@@ -244,7 +244,11 @@ if (serviceError) throw serviceError;
             <strong>${loyalty}</strong>
           </article>
         </section>
+<h2 class="section-title">💗 بطاقات ولاء الزبونات</h2>
 
+<div class="loyalty-cards-list">
+  ${loyaltyCardsHTML || '<p>لا توجد بطاقات ولاء حالياً</p>'}
+</div>
         <h2 class="section-title">📅 آخر الحجوزات</h2>
 
         <section class="dashboard-note">
