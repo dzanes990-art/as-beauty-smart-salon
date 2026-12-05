@@ -204,6 +204,7 @@ alert(bookingRows);
     <th>البداية</th>
     <th>النهاية</th>
     <th>الحالة</th>
+    <th>الإجراءات</th>
   </tr>
 </thead>
             <tbody>
