@@ -104,6 +104,7 @@ async function showDashboard() {
     .order('booking_date', { ascending: false })
     .limit(20);
 console.log('BOOKING DATA:', bookingList);
+    alert(JSON.stringify(bookingList?.[0], null, 2));
 console.log('BOOKING ERROR:', bookingError);
     if (bookingError) throw bookingError;
 const { data: customerList, error: customerError } =
