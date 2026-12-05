@@ -179,3 +179,28 @@ footer {
   }
     }
                               
+/* AS BEAUTY - Booking Table */
+table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  text-align: center;
+  white-space: nowrap;
+  border-bottom: 1px solid #edc7d5;
+}
+
+td:last-child button {
+  display: inline-block;
+  margin: 3px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #d77da2;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+    }
