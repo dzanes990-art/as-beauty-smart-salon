@@ -254,3 +254,28 @@ td:last-child button {
 .loyalty-card .heart-stamps .earned {
   color: #ff3f91;
   }
+/* Loyalty Cards List */
+.loyalty-cards-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 15px 0;
+}
+
+.customer-info {
+  position: absolute;
+  top: 8%;
+  left: 5%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #7a244b;
+  font-size: 13px;
+  font-weight: bold;
+  z-index: 2;
+}
+
+.customer-info strong {
+  font-size: 16px;
+  color: #9b2860;
+}
