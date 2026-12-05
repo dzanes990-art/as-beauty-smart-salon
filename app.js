@@ -132,6 +132,22 @@ const { data: serviceList, error: serviceError } =
     .order('total_visits', { ascending: false });
 
 if (loyaltyError) throw loyaltyError;
+    const loyaltyCardsHTML = loyaltyList.map(card => {
+  const hearts = [1, 2, 3, 4, 5].map(i =>
+    `<span class="${i <= card.stamps ? 'earned' : ''}">♥</span>`
+  ).join('');
+
+  return `
+    <div class="loyalty-card">
+      <div class="heart-stamps">${hearts}</div>
+      <div class="qr-code">
+        <img
+          src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(card.qr_token)}"
+          alt="QR Code">
+      </div>
+    </div>
+  `;
+}).join('');
   await supabase
     .from('services')
     .select('id, name_ar, price, duration_minutes')
