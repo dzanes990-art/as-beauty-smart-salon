@@ -138,7 +138,7 @@ if (serviceError) throw serviceError;
         <td>${statusNames[b.status] || b.status}</td>
       </tr>
     `).join('');
-
+alert(bookingRows);
     document.getElementById('app').innerHTML = `
       <header class="topbar">
         <div class="brand">
