@@ -103,7 +103,8 @@ async function showDashboard() {
     `)
     .order('booking_date', { ascending: false })
     .limit(20);
-
+console.log('BOOKING DATA:', bookingList);
+console.log('BOOKING ERROR:', bookingError);
     if (bookingError) throw bookingError;
 const { data: customerList, error: customerError } =
   await supabase
