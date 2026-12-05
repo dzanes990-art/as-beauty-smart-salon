@@ -138,13 +138,21 @@ if (serviceError) throw serviceError;
     <td>${b.end_time || '--'}</td>
     <td>${statusNames[b.status] || b.status}</td>
 <td>
-  <button onclick="updateBookingStatus('${b.id}', 'confirmed')">
+  <button type="button"
+    style="display:inline-block!important;background:#c65b89;color:white;padding:8px;margin:3px;border:0;border-radius:8px;"
+    onclick="updateBookingStatus('${b.id}', 'confirmed')">
     تأكيد
   </button>
-  <button onclick="updateBookingStatus('${b.id}', 'completed')">
+
+  <button type="button"
+    style="display:inline-block!important;background:#4b9b78;color:white;padding:8px;margin:3px;border:0;border-radius:8px;"
+    onclick="updateBookingStatus('${b.id}', 'completed')">
     مكتمل
   </button>
-  <button onclick="updateBookingStatus('${b.id}', 'cancelled')">
+
+  <button type="button"
+    style="display:inline-block!important;background:#c65b5b;color:white;padding:8px;margin:3px;border:0;border-radius:8px;"
+    onclick="updateBookingStatus('${b.id}', 'cancelled')">
     إلغاء
   </button>
 </td>
