@@ -138,6 +138,7 @@ if (serviceError) throw serviceError;
     <td>${b.end_time || '--'}</td>
     <td>${statusNames[b.status] || b.status}</td>
 <td>
+<strong>اختبار الإجراءات</strong>
   <button type="button"
     style="display:inline-block!important;background:#c65b89;color:white;padding:8px;margin:3px;border:0;border-radius:8px;"
     onclick="updateBookingStatus('${b.id}', 'confirmed')">
