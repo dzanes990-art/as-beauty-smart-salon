@@ -394,3 +394,18 @@ async function createBooking(bookingData) {
     return null;
   }
 }
+window.updateBookingStatus = async function(bookingId, newStatus) {
+  const { error } = await supabase
+    .from('bookings')
+    .update({ status: newStatus })
+    .eq('id', bookingId);
+
+  if (error) {
+    alert('تعذر تحديث الحجز: ' + error.message);
+    return;
+  }
+
+  alert('تم تحديث حالة الحجز بنجاح');
+
+  await showDashboard();
+};
