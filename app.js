@@ -114,6 +114,24 @@ const { data: customerList, error: customerError } =
 if (customerError) throw customerError;
 
 const { data: serviceList, error: serviceError } =
+  const { data: loyaltyList, error: loyaltyError } =
+  await supabase
+    .from('loyalty_cards')
+    .select(`
+      customer_id,
+      qr_token,
+      stamps,
+      total_visits,
+      rewards_earned,
+      is_active,
+      customer:customers!loyalty_cards_customer_id_fkey (
+        full_name,
+        phone
+      )
+    `)
+    .order('total_visits', { ascending: false });
+
+if (loyaltyError) throw loyaltyError;
   await supabase
     .from('services')
     .select('id, name_ar, price, duration_minutes')
