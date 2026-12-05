@@ -204,3 +204,53 @@ td:last-child button {
   font-weight: bold;
   cursor: pointer;
     }
+/* AS BEAUTY Digital Loyalty Card */
+.loyalty-card {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 3 / 2;
+  margin: 20px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background-image: url('./card-background.png');
+  background-size: 100% 100%;
+  background-position: center;
+  border: 3px solid #d8aa55;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.loyalty-card .qr-code {
+  position: absolute;
+  right: 5%;
+  bottom: 17%;
+  width: 17%;
+  aspect-ratio: 1;
+  background: white;
+  padding: 5px;
+  border-radius: 10px;
+}
+
+.loyalty-card .qr-code img {
+  width: 100%;
+  height: 100%;
+}
+
+.loyalty-card .heart-stamps {
+  position: absolute;
+  left: 5%;
+  bottom: 22%;
+  width: 57%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.loyalty-card .heart-stamps span {
+  font-size: clamp(20px, 6vw, 48px);
+  color: #e8a0c0;
+  text-shadow: 0 2px 5px #5b1838;
+}
+
+.loyalty-card .heart-stamps .earned {
+  color: #ff3f91;
+  }
