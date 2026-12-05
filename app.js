@@ -131,13 +131,16 @@ if (serviceError) throw serviceError;
     };
 
     const bookingRows = bookingList.map(b => `
-      <tr>
-        <td>${b.booking_date}</td>
-        <td>${b.start_time || '--'}</td>
-        <td>${b.end_time || '--'}</td>
-        <td>${statusNames[b.status] || b.status}</td>
-      </tr>
-    `).join('');
+  <tr>
+    <td>${b.customer?.full_name || 'غير معروف'}</td>
+    <td>${b.customer?.phone || '--'}</td>
+    <td>${b.service?.name_ar || 'غير معروف'}</td>
+    <td>${b.booking_date}</td>
+    <td>${b.start_time || '--'}</td>
+    <td>${b.end_time || '--'}</td>
+    <td>${statusNames[b.status] || b.status}</td>
+  </tr>
+`).join('');
 alert(bookingRows);
     document.getElementById('app').innerHTML = `
       <header class="topbar">
