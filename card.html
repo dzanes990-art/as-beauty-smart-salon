@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بطاقة الولاء - AS BEAUTY</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: #fff0f6;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .loyalty-card {
+      margin: 25px auto;
+    }
+
+    #cardMessage {
+      color: #9b2860;
+      font-weight: bold;
+      margin: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>💗 بطاقة الولاء AS BEAUTY</h2>
+
+  <p id="cardMessage">جارٍ تحميل بطاقة الولاء...</p>
+
+  <div id="cardContent" hidden>
+    <div class="loyalty-card">
+      <div class="customer-info">
+        <strong id="customerName"></strong>
+        <span>عدد الزيارات: <b id="totalVisits"></b></span>
+        <span>الأختام: <b id="stamps"></b> / 5</span>
+        <span>المكافآت: <b id="rewards"></b></span>
+      </div>
+
+      <div class="heart-stamps" id="heartStamps"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    const SUPABASE_URL =
+      'https://vemrllmgsdafuaydpjkl.supabase.co';
+
+    const SUPABASE_KEY =
+      'ضع هنا نفس publishable key الموجود في app.js';
+
+    const message = document.getElementById('cardMessage');
+
+    async function loadCard() {
+      const token = new URLSearchParams(
+        window.location.search
+      ).get('token');
+
+      if (!token) {
+        message.textContent = 'رابط البطاقة غير صالح.';
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `${SUPABASE_URL}/functions/v1/public-loyalty-card`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': SUPABASE_KEY
+            },
+            body: JSON.stringify({ token })
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || result.error) {
+          throw new Error(result.error || 'تعذر تحميل البطاقة');
+        }
+
+        document.getElementById('customerName').textContent =
+          result.full_name || 'زبونة AS BEAUTY';
+
+        document.getElementById('totalVisits').textContent =
+          result.total_visits ?? 0;
+
+        document.getElementById('stamps').textContent =
+          result.stamps ?? 0;
+
+        document.getElementById('rewards').textContent =
+          result.rewards_earned ?? 0;
+
+        document.getElementById('heartStamps').innerHTML =
+          [1, 2, 3, 4, 5].map(i =>
+            `<span class="${i <= result.stamps ? 'earned' : ''}">♥</span>`
+          ).join('');
+
+        document.getElementById('cardContent').hidden = false;
+        message.textContent = '';
+
+      } catch (error) {
+        message.textContent = error.message;
+      }
+    }
+
+    loadCard();
+  </script>
+</body>
+  </html>
