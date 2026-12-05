@@ -139,6 +139,20 @@ if (loyaltyError) throw loyaltyError;
 
   return `
     <div class="loyalty-card">
+  <div class="customer-info">
+    <strong>${card.customer?.full_name || 'زبونة'}</strong>
+    <span>عدد الزيارات: ${card.total_visits}</span>
+    <span>الأختام: ${card.stamps} / 5</span>
+  </div>
+
+  <div class="heart-stamps">${hearts}</div>
+
+  <div class="qr-code">
+    <img
+      src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(card.qr_token)}"
+      alt="QR Code">
+  </div>
+</div>
       <div class="heart-stamps">${hearts}</div>
       <div class="qr-code">
         <img
