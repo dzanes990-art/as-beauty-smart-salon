@@ -1,3 +1,4 @@
+
 import { createClient } from
 'https://esm.sh/@supabase/supabase-js@2';
 
@@ -58,6 +59,7 @@ async function getCount(table, filters = null) {
   const { count, error } = await query;
 
   if (error) throw error;
+
   return count ?? 0;
 }
 
@@ -84,154 +86,131 @@ async function showDashboard() {
       getCount('loyalty_cards')
     ]);
 
+    // تحميل الحجوزات
     const { data: bookingList, error: bookingError } =
-  await supabase
-    .from('bookings')
-    .select(`
-      id,
-      booking_date,
-      start_time,
-      end_time,
-      status,
-      customer:customers!bookings_customer_id_fkey (
-        full_name,
-        phone
-      ),
-      service:services!bookings_service_id_fkey (
-        name_ar
-      )
-    `)
-    .order('booking_date', { ascending: false })
-    .limit(20);
-console.log('Booking data:', bookingList);
-console.log('Booking error:', bookingError);
-const { data: customerList, error: customerError } =
-  await supabase
-    .from('customers')
-    .select('id, full_name, phone')
-    .order('full_name');
+      await supabase
+        .from('bookings')
+        .select(`
+          id,
+          booking_date,
+          start_time,
+          end_time,
+          status,
+          customer:customers!bookings_customer_id_fkey (
+            full_name,
+            phone
+          ),
+          service:services!bookings_service_id_fkey (
+            name_ar
+          )
+        `)
+        .order('booking_date', { ascending: false })
+        .limit(20);
 
-if (customerError) throw customerError;
+    if (bookingError) throw bookingError;
 
-const { data: serviceList, error: serviceError } =
-  const { data: loyaltyList, error: loyaltyError } =
-  await supabase
-    .from('loyalty_cards')
-    .select(`
-      customer_id,
-      qr_token,
-      stamps,
-      total_visits,
-      rewards_earned,
-      is_active,
-      customer:customers!loyalty_cards_customer_id_fkey (
-        full_name,
-        phone
-      )
-    `)
-    .order('total_visits', { ascending: false });
+    // تحميل الزبونات
+    const { data: customerList, error: customerError } =
+      await supabase
+        .from('customers')
+        .select('id, full_name, phone')
+        .order('full_name');
 
-if (loyaltyError) throw loyaltyError;
+    if (customerError) throw customerError;
+
+    // تحميل الخدمات
+    const { data: serviceList, error: serviceError } =
+      await supabase
+        .from('services')
+        .select('id, name_ar, price, duration_minutes')
+        .eq('is_active', true)
+        .order('name_ar');
+
+    if (serviceError) throw serviceError;
+
+    // تحميل بطاقات الولاء
+    const { data: loyaltyList, error: loyaltyError } =
+      await supabase
+        .from('loyalty_cards')
+        .select(`
+          customer_id,
+          qr_token,
+          stamps,
+          total_visits,
+          rewards_earned,
+          is_active
+        `)
+        .order('total_visits', { ascending: false });
+
+    if (loyaltyError) throw loyaltyError;
+
+    // إنشاء بطاقات الولاء
     const loyaltyCardsHTML = loyaltyList.map(card => {
-  const hearts = [1, 2, 3, 4, 5].map(i =>
-    `<span class="${i <= card.stamps ? 'earned' : ''}">♥</span>`
-  ).join('');
+      const customer = customerList.find(
+        c => c.id === card.customer_id
+      );
 
-  return `
-    <div class="loyalty-card">
-  <div class="customer-info">
-    <strong>${card.customer?.full_name || 'زبونة'}</strong>
-    <span>عدد الزيارات: ${card.total_visits}</span>
-    <span>الأختام: ${card.stamps} / 5</span>
-  </div>
+      const hearts = [1, 2, 3, 4, 5].map(i =>
+        `<span class="${i <= card.stamps ? 'earned' : ''}">♥</span>`
+      ).join('');
 
-  <div class="heart-stamps">${hearts}</div>
+      return `
+        <div class="loyalty-card">
+          <div class="customer-info">
+            <strong>${customer?.full_name || 'زبونة'}</strong>
+            <span>عدد الزيارات: ${card.total_visits}</span>
+            <span>الأختام: ${card.stamps} / 5</span>
+          </div>
 
-  <div class="qr-code">
-    <img
-      src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(card.qr_token)}"
-      alt="QR Code">
-  </div>
-</div>
-      <div class="heart-stamps">${hearts}</div>
-      <div class="qr-code">
-        <img
-          src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(card.qr_token)}"
-          alt="QR Code">
-      </div>
-    </div>
-  `;
-}).join('');
-  await supabase
-    .from('services')
-    .select('id, name_ar, price, duration_minutes')
-    .eq('is_active', true)
-    .order('name_ar');
+          <div class="heart-stamps">${hearts}</div>
 
-if (serviceError) throw serviceError;
+          <div class="qr-code">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(card.qr_token)}"
+              alt="QR Code">
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // حالات الحجوزات
     const statusNames = {
-      if (serviceError) throw serviceError;
-
-    const loyaltyCardsHTML = loyaltyList.map(card => {
-  const hearts = [1, 2, 3, 4, 5].map(i =>
-    `<span class="${i <= card.stamps ? 'earned' : ''}">♥</span>`
-  ).join('');
-
-  return `
-    <div class="loyalty-card">
-      <div class="customer-info">
-        <strong>${card.customer?.full_name || 'زبونة'}</strong>
-        <span>عدد الزيارات: ${card.total_visits}</span>
-        <span>الأختام: ${card.stamps} / 5</span>
-      </div>
-
-      <div class="heart-stamps">${hearts}</div>
-
-      <div class="qr-code">
-        <img
-          src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(card.qr_token)}"
-          alt="QR Code">
-      </div>
-    </div>
-  `;
-}).join('');
       pending: 'قيد الانتظار',
       confirmed: 'مؤكد',
       completed: 'مكتمل',
       cancelled: 'ملغى'
     };
 
+    // جدول الحجوزات
     const bookingRows = bookingList.map(b => `
-  <tr>
-    <td>${b.customer?.full_name || 'غير معروف'}</td>
-    <td>${b.customer?.phone || '--'}</td>
-    <td>${b.service?.name_ar || 'غير معروف'}</td>
-    <td>${b.booking_date}</td>
-    <td>${b.start_time || '--'}</td>
-    <td>${b.end_time || '--'}</td>
-    <td>${statusNames[b.status] || b.status}</td>
-<td>
-<strong>اختبار الإجراءات</strong>
-  <button type="button"
-    style="display:inline-block!important;background:#c65b89;color:white;padding:8px;margin:3px;border:0;border-radius:8px;"
-    onclick="updateBookingStatus('${b.id}', 'confirmed')">
-    تأكيد
-  </button>
+      <tr>
+        <td>${b.customer?.full_name || 'غير معروف'}</td>
+        <td>${b.customer?.phone || '--'}</td>
+        <td>${b.service?.name_ar || 'غير معروف'}</td>
+        <td>${b.booking_date}</td>
+        <td>${b.start_time || '--'}</td>
+        <td>${b.end_time || '--'}</td>
+        <td>${statusNames[b.status] || b.status}</td>
+        <td>
+          <button type="button"
+            onclick="updateBookingStatus('${b.id}', 'confirmed')">
+            تأكيد
+          </button>
 
-  <button type="button"
-    style="display:inline-block!important;background:#4b9b78;color:white;padding:8px;margin:3px;border:0;border-radius:8px;"
-    onclick="updateBookingStatus('${b.id}', 'completed')">
-    مكتمل
-  </button>
+          <button type="button"
+            onclick="updateBookingStatus('${b.id}', 'completed')">
+            مكتمل
+          </button>
 
-  <button type="button"
-    style="display:inline-block!important;background:#c65b5b;color:white;padding:8px;margin:3px;border:0;border-radius:8px;"
-    onclick="updateBookingStatus('${b.id}', 'cancelled')">
-    إلغاء
-  </button>
-</td>
-  </tr>
-`).join('');
+          <button type="button"
+            onclick="updateBookingStatus('${b.id}', 'cancelled')">
+            إلغاء
+          </button>
+        </td>
+      </tr>
+    `).join('');
+
+    // عرض لوحة الإدارة
     document.getElementById('app').innerHTML = `
       <header class="topbar">
         <div class="brand">
@@ -245,6 +224,7 @@ if (serviceError) throw serviceError;
       </header>
 
       <main class="dashboard" dir="rtl">
+
         <section class="welcome">
           <h2>مرحباً بكِ في AS BEAUTY ♡</h2>
           <p>لوحة إدارة الصالون</p>
@@ -283,141 +263,151 @@ if (serviceError) throw serviceError;
             <strong>${loyalty}</strong>
           </article>
         </section>
-<h2 class="section-title">💗 بطاقات ولاء الزبونات</h2>
 
-<div class="loyalty-cards-list">
-  ${loyaltyCardsHTML || '<p>لا توجد بطاقات ولاء حالياً</p>'}
-</div>
+        <h2 class="section-title">💗 بطاقات ولاء الزبونات</h2>
+
+        <div class="loyalty-cards-list">
+          ${loyaltyCardsHTML || '<p>لا توجد بطاقات ولاء حالياً</p>'}
+        </div>
+
         <h2 class="section-title">📅 آخر الحجوزات</h2>
 
         <section class="dashboard-note">
           <table>
             <thead>
-  <tr>
-    <th>اسم الزبونة</th>
-    <th>رقم الهاتف</th>
-    <th>الخدمة</th>
-    <th>التاريخ</th>
-    <th>البداية</th>
-    <th>النهاية</th>
-    <th>الحالة</th>
-    <th>الإجراءات</th>
-  </tr>
-</thead>
+              <tr>
+                <th>اسم الزبونة</th>
+                <th>رقم الهاتف</th>
+                <th>الخدمة</th>
+                <th>التاريخ</th>
+                <th>البداية</th>
+                <th>النهاية</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+
             <tbody>
               ${bookingRows || `
                 <tr>
-                  <td colspan="4">لا توجد حجوزات حالياً</td>
+                  <td colspan="8">لا توجد حجوزات حالياً</td>
                 </tr>
               `}
             </tbody>
           </table>
         </section>
 
-<section class="dashboard-note">
-  <h3>＋ إنشاء حجز جديد</h3>
+        <section class="dashboard-note">
+          <h3>＋ إنشاء حجز جديد</h3>
 
-  <form id="bookingForm">
+          <form id="bookingForm">
 
-    <label>الزبونة</label>
-    <select id="bookingCustomer" required>
-      <option value="">اختاري الزبونة</option>
-      <option value="new">＋ إضافة زبونة جديدة</option>
-      ${customerList.map(c => `
-        <option value="${c.id}">
-          ${c.full_name} - ${c.phone}
-        </option>
-      `).join('')}
-    </select>
+            <label>الزبونة</label>
+            <select id="bookingCustomer" required>
+              <option value="">اختاري الزبونة</option>
+              <option value="new">＋ إضافة زبونة جديدة</option>
+              ${customerList.map(c => `
+                <option value="${c.id}">
+                  ${c.full_name} - ${c.phone}
+                </option>
+              `).join('')}
+            </select>
 
-    <div id="newCustomerFields" hidden>
-      <label>اسم الزبونة الجديدة</label>
-      <input id="newCustomerName" type="text">
+            <div id="newCustomerFields" hidden>
+              <label>اسم الزبونة الجديدة</label>
+              <input id="newCustomerName" type="text">
 
-      <label>رقم الهاتف</label>
-      <input id="newCustomerPhone" type="tel">
-    </div>
+              <label>رقم الهاتف</label>
+              <input id="newCustomerPhone" type="tel">
+            </div>
 
-    <label>الخدمة</label>
-    <select id="bookingService" required>
-      <option value="">اختاري الخدمة</option>
-      ${serviceList.map(s => `
-        <option value="${s.id}">
-          ${s.name_ar} - ${s.price} دج (${s.duration_minutes} دقيقة)
-        </option>
-      `).join('')}
-    </select>
+            <label>الخدمة</label>
+            <select id="bookingService" required>
+              <option value="">اختاري الخدمة</option>
+              ${serviceList.map(s => `
+                <option value="${s.id}">
+                  ${s.name_ar} - ${s.price} دج
+                  (${s.duration_minutes} دقيقة)
+                </option>
+              `).join('')}
+            </select>
 
-    <label>تاريخ الحجز</label>
-    <input id="bookingDate" type="date" required>
+            <label>تاريخ الحجز</label>
+            <input id="bookingDate" type="date" required>
 
-    <label>ساعة البداية</label>
-    <input id="bookingTime" type="time" required>
+            <label>ساعة البداية</label>
+            <input id="bookingTime" type="time" required>
 
-    <label>ملاحظات</label>
-    <textarea id="bookingNotes"></textarea>
+            <label>ملاحظات</label>
+            <textarea id="bookingNotes"></textarea>
 
-    <button type="submit">تأكيد الحجز</button>
-  </form>
-</section>
+            <button type="submit">تأكيد الحجز</button>
+          </form>
+        </section>
 
         <section class="dashboard-note">
           <h3>AS BEAUTY</h3>
           <p>جمالكِ يبدأ من هنا ♡</p>
           <p>تم الاتصال بقاعدة البيانات بنجاح.</p>
         </section>
+
       </main>
     `;
 
     message.textContent = '';
 
-const bookingCustomer = document.getElementById('bookingCustomer');
-const newCustomerFields = document.getElementById('newCustomerFields');
+    // إضافة زبونة جديدة
+    const bookingCustomer = document.getElementById('bookingCustomer');
+    const newCustomerFields = document.getElementById('newCustomerFields');
 
-bookingCustomer.addEventListener('change', () => {
-  const isNew = bookingCustomer.value === 'new';
-  newCustomerFields.hidden = !isNew;
+    bookingCustomer.addEventListener('change', () => {
+      const isNew = bookingCustomer.value === 'new';
 
-  document.getElementById('newCustomerName').required = isNew;
-  document.getElementById('newCustomerPhone').required = isNew;
-});
+      newCustomerFields.hidden = !isNew;
 
-document.getElementById('bookingForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
+      document.getElementById('newCustomerName').required = isNew;
+      document.getElementById('newCustomerPhone').required = isNew;
+    });
 
-  const customerValue = bookingCustomer.value;
-  const bookingData = {
-    service_id: document.getElementById('bookingService').value,
-    booking_date: document.getElementById('bookingDate').value,
-    start_time: document.getElementById('bookingTime').value,
-    notes: document.getElementById('bookingNotes').value
-  };
+    // إنشاء حجز
+    document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
 
-  if (customerValue === 'new') {
-    bookingData.customer = {
-      full_name: document.getElementById('newCustomerName').value,
-      phone: document.getElementById('newCustomerPhone').value
-    };
-  } else {
-    bookingData.customer_id = customerValue;
-  }
+      const customerValue = bookingCustomer.value;
 
-  const submitButton = e.target.querySelector('button[type="submit"]');
-  submitButton.disabled = true;
-  submitButton.textContent = 'جارٍ إنشاء الحجز...';
+      const bookingData = {
+        service_id: document.getElementById('bookingService').value,
+        booking_date: document.getElementById('bookingDate').value,
+        start_time: document.getElementById('bookingTime').value,
+        notes: document.getElementById('bookingNotes').value
+      };
 
-  try {
-    const result = await createBooking(bookingData);
+      if (customerValue === 'new') {
+        bookingData.customer = {
+          full_name: document.getElementById('newCustomerName').value,
+          phone: document.getElementById('newCustomerPhone').value
+        };
+      } else {
+        bookingData.customer_id = customerValue;
+      }
 
-    if (result) {
-      await showDashboard();
-    }
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = 'تأكيد الحجز';
-  }
-});
-                                                        
+      const submitButton = e.target.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      submitButton.textContent = 'جارٍ إنشاء الحجز...';
+
+      try {
+        const result = await createBooking(bookingData);
+
+        if (result) {
+          await showDashboard();
+        }
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'تأكيد الحجز';
+      }
+    });
+
+    // تسجيل الخروج
     document.getElementById('logoutBtn')
       .addEventListener('click', async () => {
         await supabase.auth.signOut();
@@ -428,12 +418,10 @@ document.getElementById('bookingForm').addEventListener('submit', async (e) => {
     message.textContent =
       'تعذر تحميل لوحة الإدارة: ' + error.message;
   }
-  }
-  
+}
+
 // إنشاء حجز جديد عبر الدالة الآمنة
 async function createBooking(bookingData) {
-  console.log('بيانات الحجز المرسلة:', bookingData);
-
   try {
     const { data, error } = await supabase.functions.invoke(
       'admin-create-booking',
@@ -443,8 +431,6 @@ async function createBooking(bookingData) {
     );
 
     if (error) {
-      console.error('Booking error:', error);
-
       let details = error.message || 'خطأ غير معروف';
 
       if (error.context) {
@@ -461,7 +447,6 @@ async function createBooking(bookingData) {
     }
 
     if (data?.error) {
-      console.error('Server error:', data);
       alert('فشل إنشاء الحجز:\n' + data.error);
       return null;
     }
@@ -475,13 +460,13 @@ async function createBooking(bookingData) {
     return data.booking;
 
   } catch (err) {
-    console.error('Unexpected booking error:', err);
     alert('حدث خطأ: ' + err.message);
     return null;
   }
 }
-window.updateBookingStatus = async function(bookingId, newStatus) {
 
+// تحديث حالة الحجز
+window.updateBookingStatus = async function(bookingId, newStatus) {
   const { error } = await supabase
     .from('bookings')
     .update({ status: newStatus })
@@ -493,7 +478,6 @@ window.updateBookingStatus = async function(bookingId, newStatus) {
   }
 
   if (newStatus === 'completed') {
-
     const { error: loyaltyError } = await supabase
       .rpc('add_loyalty_stamp', {
         p_booking_id: bookingId
@@ -506,10 +490,10 @@ window.updateBookingStatus = async function(bookingId, newStatus) {
     }
 
     alert('تم إكمال الحجز وإضافة زيارة إلى بطاقة الولاء بنجاح 💗');
-
   } else {
     alert('تم تحديث حالة الحجز بنجاح');
   }
 
   await showDashboard();
 };
+        
