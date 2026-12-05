@@ -181,13 +181,16 @@ if (serviceError) throw serviceError;
         <section class="dashboard-note">
           <table>
             <thead>
-              <tr>
-                <th>التاريخ</th>
-                <th>البداية</th>
-                <th>النهاية</th>
-                <th>الحالة</th>
-              </tr>
-            </thead>
+  <tr>
+    <th>اسم الزبونة</th>
+    <th>رقم الهاتف</th>
+    <th>الخدمة</th>
+    <th>التاريخ</th>
+    <th>البداية</th>
+    <th>النهاية</th>
+    <th>الحالة</th>
+  </tr>
+</thead>
             <tbody>
               ${bookingRows || `
                 <tr>
