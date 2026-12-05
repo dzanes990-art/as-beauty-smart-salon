@@ -404,13 +404,7 @@ async function createBooking(bookingData) {
   }
 }
 window.updateBookingStatus = async function(bookingId, newStatus) {
-  const { data: { session } } = await supabase.auth.getSession();
-
-alert(
-  session
-    ? 'معرّف المستخدم: ' + session.user.id
-    : 'لا توجد جلسة تسجيل دخول'
-);
+  
   const { error } = await supabase
     .from('bookings')
     .update({ status: newStatus })
