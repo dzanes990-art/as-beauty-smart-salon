@@ -85,11 +85,24 @@ async function showDashboard() {
     ]);
 
     const { data: bookingList, error: bookingError } =
-      await supabase
-        .from('bookings')
-        .select('id, booking_date, start_time, end_time, status')
-        .order('booking_date', { ascending: false })
-        .limit(20);
+  await supabase
+    .from('bookings')
+    .select(`
+      id,
+      booking_date,
+      start_time,
+      end_time,
+      status,
+      customer:customers!bookings_customer_id_fkey (
+        full_name,
+        phone
+      ),
+      service:services!bookings_service_id_fkey (
+        name_ar
+      )
+    `)
+    .order('booking_date', { ascending: false })
+    .limit(20);
 
     if (bookingError) throw bookingError;
 const { data: customerList, error: customerError } =
