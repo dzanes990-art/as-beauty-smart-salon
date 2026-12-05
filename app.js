@@ -136,6 +136,17 @@ if (serviceError) throw serviceError;
     <td>${b.start_time || '--'}</td>
     <td>${b.end_time || '--'}</td>
     <td>${statusNames[b.status] || b.status}</td>
+<td>
+  <button onclick="updateBookingStatus('${b.id}', 'confirmed')">
+    تأكيد
+  </button>
+  <button onclick="updateBookingStatus('${b.id}', 'completed')">
+    مكتمل
+  </button>
+  <button onclick="updateBookingStatus('${b.id}', 'cancelled')">
+    إلغاء
+  </button>
+</td>
   </tr>
 `).join('');
 alert(bookingRows);
