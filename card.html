@@ -27,6 +27,13 @@
 
 <body>
   <h2>💗 بطاقة الولاء AS BEAUTY</h2>
+  <h3 id="welcomeMessage" style="color:#a52c68;">
+  أهلاً بكِ في AS BEAUTY 💗
+</h3>
+
+<p id="rewardProgress" style="color:#9b2860;font-weight:bold;">
+  كل زيارة تقرّبكِ من هديتكِ 🎁
+</p>
 
   <p id="cardMessage">جارٍ تحميل بطاقة الولاء...</p>
 
@@ -84,6 +91,15 @@
 
         document.getElementById('customerName').textContent =
           result.full_name || 'زبونة AS BEAUTY';
+        document.getElementById('welcomeMessage').textContent =
+  `مرحباً بكِ يا ${result.full_name || 'زبونتنا'} في AS BEAUTY 💗`;
+
+const remaining = Math.max(0, 5 - (result.stamps ?? 0));
+
+document.getElementById('rewardProgress').textContent =
+  remaining === 0
+    ? '🎁 مبروك! لقد حصلتِ على هديتكِ!'
+    : `بقيت لكِ ${remaining} زيارات للحصول على هديتكِ 🎁`;
 
         document.getElementById('totalVisits').textContent =
           result.total_visits ?? 0;
