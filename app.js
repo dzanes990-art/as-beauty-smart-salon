@@ -166,7 +166,7 @@ async function showDashboard() {
 
           <div class="qr-code">
             <img
-              src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(card.qr_token)}"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent('https://as-beauty-smart-salon.dzanes990.workers.dev/card.html?token=' + card.qr_token)}"
               alt="QR Code">
           </div>
         </div>
