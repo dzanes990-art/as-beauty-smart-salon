@@ -157,6 +157,17 @@ if (rewardError) throw rewardError;
       const customer = customerList.find(
         c => c.id === card.customer_id
       );
+      const earnedRewards = rewardTransactions.filter(
+  t => t.card_id === card.id &&
+       t.transaction_type === 'reward'
+).length;
+
+const redeemedRewards = rewardTransactions.filter(
+  t => t.card_id === card.id &&
+       t.transaction_type === 'reward_redeemed'
+).length;
+
+const pendingRewards = earnedRewards - redeemedRewards;
 
       const hearts = [1, 2, 3, 4, 5].map(i =>
         `<span class="${i <= card.stamps ? 'earned' : ''}">♥</span>`
