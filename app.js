@@ -527,7 +527,6 @@ window.updateBookingStatus = async function(bookingId, newStatus) {
   await showDashboard();
 };
 
-
 // تسليم هدية الولاء
 window.redeemReward = async function(cardId) {
   const confirmed = confirm(
