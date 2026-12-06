@@ -526,4 +526,35 @@ window.updateBookingStatus = async function(bookingId, newStatus) {
 
   await showDashboard();
 };
-        
+
+
+// تسليم هدية الولاء
+window.redeemReward = async function(cardId) {
+  const confirmed = confirm(
+    'هل أنتِ متأكدة من تسليم الهدية لهذه الزبونة؟ 🎁'
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const { data, error } = await supabase.rpc(
+      'redeem_loyalty_reward',
+      {
+        p_card_id: cardId
+      }
+    );
+
+    if (error) throw error;
+
+    if (!data?.success) {
+      throw new Error('لم يتم تأكيد تسليم الهدية');
+    }
+
+    alert('تم تسجيل تسليم الهدية بنجاح 💗🎁');
+
+    await showDashboard();
+
+  } catch (error) {
+    alert('تعذر تسليم الهدية: ' + error.message);
+  }
+};
