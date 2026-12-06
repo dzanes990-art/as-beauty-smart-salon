@@ -182,6 +182,17 @@ const pendingRewards = earnedRewards - redeemedRewards;
           </div>
 
           <div class="heart-stamps">${hearts}</div>
+          <div class="reward-info">
+  <strong>الهدايا المستحقة: ${pendingRewards}</strong>
+
+  ${
+    pendingRewards > 0
+      ? `<button onclick="redeemReward('${card.id}')">
+          🎁 تسليم الهدية
+        </button>`
+      : `<span>لا توجد هدايا مستحقة حاليًا</span>`
+  }
+</div>
 
           <div class="qr-code">
             <img
