@@ -133,6 +133,7 @@ async function showDashboard() {
       await supabase
         .from('loyalty_cards')
         .select(`
+          id,
           customer_id,
           qr_token,
           stamps,
