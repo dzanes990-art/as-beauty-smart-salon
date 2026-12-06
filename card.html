@@ -37,6 +37,7 @@
         <span>عدد الزيارات: <b id="totalVisits"></b></span>
         <span>الأختام: <b id="stamps"></b> / 5</span>
         <span>المكافآت: <b id="rewards"></b></span>
+        <span>آخر زيارة: <b id="lastVisit">--</b></span>
       </div>
 
       <div class="heart-stamps" id="heartStamps"></div>
@@ -89,10 +90,13 @@
 
         document.getElementById('stamps').textContent =
           result.stamps ?? 0;
-
+        
         document.getElementById('rewards').textContent =
           result.rewards_earned ?? 0;
 
+        document.getElementById('lastVisit').textContent =
+  result.last_visit || 'لا توجد زيارات بعد';
+        
         document.getElementById('heartStamps').innerHTML =
           [1, 2, 3, 4, 5].map(i =>
             `<span class="${i <= result.stamps ? 'earned' : ''}">♥</span>`
