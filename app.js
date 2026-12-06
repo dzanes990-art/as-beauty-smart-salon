@@ -144,6 +144,13 @@ async function showDashboard() {
         .order('total_visits', { ascending: false });
 
     if (loyaltyError) throw loyaltyError;
+    // تحميل عمليات الهدايا
+const { data: rewardTransactions, error: rewardError } =
+  await supabase
+    .from('loyalty_transactions')
+    .select('card_id, transaction_type');
+
+if (rewardError) throw rewardError;
 
     // إنشاء بطاقات الولاء
     const loyaltyCardsHTML = loyaltyList.map(card => {
