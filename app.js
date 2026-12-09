@@ -540,8 +540,6 @@ window.updateBookingStatus = async function(bookingId, newStatus) {
 };
 
 // تسليم هدية الولاء
-
-
 window.disableLoyaltyCard = async function(cardId) {
   const confirmed = confirm(
     'هل أنتِ متأكدة من تعطيل بطاقة هذه الزبونة؟'
