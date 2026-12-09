@@ -177,20 +177,22 @@ const loyaltyCardsHTML = loyaltyList.map(card => {
   return `
     <div class="loyalty-card">
       <div class="customer-info">
-        <strong>${customer?.full_name || 'زبونة'}</strong>
+        
+<strong>${customer?.full_name || 'زبونة'}</strong>
 
 ${
   customer?.id
     ? `<button
-         onclick="deleteSalonCustomer('${customer.id}', '${(customer.full_name || '').replace(/'/g, "\\'")}')"
-         style="background:#b42318;color:white;margin:5px;padding:8px;border:0;border-radius:6px;">
-         🗑️ حذف الزبونة نهائيًا
-       <button
-  onclick="deleteSalonCustomer('${customer.id}')"
-  style="background:#b42318;color:white;margin:5px;padding:8px;border:0;border-radius:6px;">
-  🗑️ حذف الزبونة نهائيًا
-</button>
+        onclick="deleteSalonCustomer('${customer.id}')"
+        style="background:#b42318;color:white;margin:5px;padding:8px;border:0;border-radius:6px;">
+        🗑️ حذف الزبونة نهائيًا
+      </button>`
+    : ''
 }
+
+
+${
+  
         <span>عدد الزيارات: ${card.total_visits}</span>
         <span>الأختام: ${card.stamps} / 5</span>
 
