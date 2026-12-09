@@ -540,7 +540,36 @@ window.updateBookingStatus = async function(bookingId, newStatus) {
 };
 
 // تسليم هدية الولاء
-window.redeemReward = async function(cardId) {
+
+window.disableLoyaltyCard = async function(cardId) {
+  alert('تم الضغط على زر التعطيل. Card ID: ' + cardId);
+
+  const confirmed = confirm(
+    'هل أنتِ متأكدة من تعطيل بطاقة هذه الزبونة؟'
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const { data, error } = await supabase.rpc(
+      'disable_loyalty_card',
+      { p_card_id: cardId }
+    );
+
+    if (error) {
+      alert('خطأ من قاعدة البيانات: ' + error.message);
+      return;
+    }
+
+    alert('نتيجة العملية: ' + JSON.stringify(data));
+
+    await showDashboard();
+
+  } catch (error) {
+    alert('خطأ: ' + error.message);
+  }
+};
+{
   const confirmed = confirm(
     'هل أنتِ متأكدة من تسليم الهدية لهذه الزبونة؟ 🎁'
   );
