@@ -1,432 +1,7 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
-
 /* =====================================
-   AS BEAUTY - GLOBAL DESIGN
-===================================== */
-
-:root {
-  --pink: #d98ba8;
-  --pink-dark: #b96788;
-  --pink-light: #fff0f5;
-  --gold: #c6a15b;
-  --gold-light: #ead7a9;
-  --white: #ffffff;
-  --background: #fff7fa;
-  --text: #382b32;
-  --muted: #8d7882;
-  --danger: #b42318;
-  --success: #26845b;
-  --shadow: 0 8px 25px rgba(185, 103, 136, 0.10);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: 'Cairo', sans-serif;
-  background: var(--background);
-  color: var(--text);
-  min-height: 100vh;
-}
-
-button,
-input,
-select,
-textarea {
-  font-family: inherit;
-}
-
-button {
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-/* =====================================
-   HEADER
-===================================== */
-
-.topbar {
-  background: var(--white);
-  padding: 15px 22px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
-  border-bottom: 2px solid var(--gold-light);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-icon {
-  font-size: 42px;
-  color: var(--gold);
-}
-
-.brand h1 {
-  font-size: 23px;
-  color: var(--pink-dark);
-  letter-spacing: 2px;
-}
-
-.brand p {
-  font-size: 10px;
-  color: var(--gold);
-  letter-spacing: 3px;
-}
-
-#languageBtn,
-#logoutBtn {
-  background: var(--pink-light);
-  border: 1px solid #edc7d5;
-  color: var(--pink-dark);
-  padding: 9px 16px;
-  border-radius: 20px;
-  font-weight: 700;
-}
-
-#logoutBtn {
-  background: var(--pink-dark);
-  color: white;
-  border: none;
-}
-
-#logoutBtn:hover {
-  background: #9f4f70;
-}
-
-/* =====================================
-   MAIN AND WELCOME
-===================================== */
-
-main {
-  max-width: 600px;
-  margin: 45px auto;
-  padding: 15px;
-}
-
-main.dashboard {
-  max-width: 1250px;
-  margin: 25px auto;
-  padding: 20px;
-}
-
-.welcome {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.welcome h2 {
-  font-size: 36px;
-  color: var(--pink-dark);
-  margin: 8px 0;
-}
-
-.welcome p {
-  color: var(--muted);
-}
-
-/* =====================================
-   LOGIN CARD
-===================================== */
-
-.login-card {
-  background: white;
-  padding: 30px 25px;
-  border-radius: 22px;
-  box-shadow: var(--shadow);
-  border-top: 4px solid var(--gold);
-}
-
-.login-card h2 {
-  color: var(--pink-dark);
-  margin-bottom: 5px;
-}
-
-.login-card > p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 25px;
-}
-
-/* =====================================
-   FORMS
-===================================== */
-
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-label {
-  font-weight: 700;
-  font-size: 14px;
-  color: #684d5a;
-}
-
-input,
-select,
-textarea {
-  width: 100%;
-  padding: 13px 14px;
-  border: 1px solid #ead6df;
-  border-radius: 12px;
-  outline: none;
-  background: white;
-  color: var(--text);
-  font-size: 14px;
-}
-
-input {
-  direction: ltr;
-  text-align: left;
-}
-
-input[type="date"],
-input[type="time"] {
-  direction: ltr;
-}
-
-select,
-textarea {
-  direction: rtl;
-  text-align: right;
-}
-
-textarea {
-  resize: vertical;
-  min-height: 90px;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  border-color: var(--pink);
-  box-shadow: 0 0 0 3px rgba(217, 139, 168, 0.13);
-}
-
-form button {
-  background: linear-gradient(120deg, var(--pink), var(--pink-dark));
-  color: white;
-  border: none;
-  padding: 14px;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: 700;
-  margin-top: 10px;
-}
-
-form button:hover {
-  opacity: 0.9;
-}
-
-/* =====================================
-   GENERAL BUTTONS
-===================================== */
-
-button {
-  font-size: 13px;
-}
-
-button:hover:not(:disabled) {
-  filter: brightness(0.96);
-}
-
-.danger-button {
-  background: var(--danger) !important;
-  color: white !important;
-  border: none !important;
-}
-
-/* =====================================
-   MESSAGE
-===================================== */
-
-#message {
-  margin-top: 15px;
-  text-align: center;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-/* =====================================
-   DASHBOARD
-===================================== */
-
-.section-title {
-  color: var(--pink-dark);
-  font-size: 21px;
-  margin: 30px 0 15px;
-  padding-right: 12px;
-  border-right: 4px solid var(--gold);
-}
-
-.dashboard .welcome {
-  background: linear-gradient(120deg, #fff, #fff0f5);
-  border-radius: 20px;
-  padding: 25px 15px;
-  box-shadow: var(--shadow);
-}
-
-.dashboard .welcome h2 {
-  font-size: 27px;
-}
-
-/* =====================================
-   STATISTICS
-===================================== */
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 15px;
-}
-
-.stat-card {
-  background: white;
-  border-radius: 18px;
-  padding: 20px;
-  text-align: center;
-  box-shadow: var(--shadow);
-  border-bottom: 3px solid var(--gold);
-}
-
-.stat-card > span {
-  display: block;
-  font-size: 30px;
-  margin-bottom: 7px;
-}
-
-.stat-card h3 {
-  font-size: 14px;
-  color: var(--muted);
-  margin-bottom: 8px;
-}
-
-.stat-card strong {
-  font-size: 28px;
-  color: var(--pink-dark);
-}
-
-/* =====================================
-   DASHBOARD SECTIONS
-===================================== */
-
-.dashboard-note {
-  background: white;
-  padding: 20px;
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-  margin: 15px 0;
-}
-
-.dashboard-note h3 {
-  color: var(--pink-dark);
-  margin-bottom: 15px;
-}
-
-.empty-state {
-  text-align: center;
-  color: var(--muted);
-  padding: 25px;
-}
-
-/* =====================================
-   BOOKINGS TABLE
-===================================== */
-
-.table-container {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-table {
-  width: 100%;
-  min-width: 850px;
-  border-collapse: collapse;
-  background: white;
-}
-
-th,
-td {
-  padding: 12px 10px;
-  text-align: center;
-  white-space: nowrap;
-  border-bottom: 1px solid #edc7d5;
-  font-size: 13px;
-}
-
-th {
-  background: #fff0f5;
-  color: var(--pink-dark);
-  font-weight: 800;
-}
-
-tbody tr:hover {
-  background: #fff9fb;
-}
-
-.booking-actions button {
-  display: inline-block;
-  margin: 3px;
-  padding: 8px 11px;
-  border: none;
-  border-radius: 8px;
-  background: var(--pink);
-  color: white;
-  font-weight: 700;
-}
-
-.booking-actions button[data-status="completed"] {
-  background: var(--success);
-}
-
-.booking-actions button[data-status="cancelled"] {
-  background: var(--danger);
-}
-
-/* =====================================
-   BOOKING FORM
-===================================== */
-
-.booking-section {
-  margin-top: 25px;
-}
-
-.booking-section form {
-  max-width: 650px;
-}
-
-#newCustomerFields {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 15px;
-  border-radius: 12px;
-  background: #fff7fa;
-  border: 1px solid #f0d5e0;
-}
-
-/* =====================================
-   LOYALTY CARDS
+   AS BEAUTY - LUXURY LOYALTY CARD
+   FINAL DESIGN - BLACK & GOLD
 ===================================== */
 
 .loyalty-cards-list {
@@ -442,39 +17,61 @@ tbody tr:hover {
   max-width: 600px;
   aspect-ratio: 3 / 2;
   margin: 10px auto;
-  border-radius: 20px;
   overflow: hidden;
-  background-image: url('https://raw.githubusercontent.com/dzanes990-art/as-beauty-smart-salon/main/%25D8%25A8%25D8%25B7%25D8%25A7%25D9%2582%25D8%25A9%2520%25D9%2588%25D9%2584%25D8%25A7%25D8%25A1%2520%25D9%2581%25D8%25A7%25D8%25AE%25D8%25B1%25D8%25A9%2520%25D9%2584%25D8%25B5%25D8%25A7%25D9%2584%25D9%2588%25D9%2586%2520AS%2520Beauty%20(1).png');
+  box-sizing: border-box;
+  border: 3px solid #d6ad55;
+  border-radius: 20px;
+
+  background-image: url('https://raw.githubusercontent.com/dzanes990-art/as-beauty-smart-salon/main/%25D8%25A8%25D8%25B7%25D8%25A7%25D9%2582%25D8%25A9%2520%25D9%2588%25D9%2584%25D8%25A7%25D8%25%A1%2520%25D9%2581%25D8%25%A7%25D8%25AE%25D8%25B1%25D8%25A9%2520%25D9%2584%25D8%25%B5%25D8%25%A7%25D9%2584%25D9%2588%25D9%2586%2520AS%2520Beauty%20(1).png');
+
   background-size: 100% 100%;
   background-position: center;
-  border: 3px solid var(--gold);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+  background-repeat: no-repeat;
+
+  box-shadow:
+    0 8px 25px rgba(0,0,0,.2),
+    0 0 12px rgba(214,173,85,.35);
 }
 
-
-
+/* CUSTOMER INFORMATION - BOTTOM PANEL */
 
 .customer-info {
   position: absolute;
+  left: 3%;
+  bottom: 3%;
   top: auto;
-  bottom: 4%;
-  left: 4%;
-  width: 43%;
-  max-width: 250px;
+
+  width: 57%;
+  max-width: none;
   box-sizing: border-box;
-  padding: 8px 10px;
+
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
+
+  padding: 7px 9px;
   direction: rtl;
-  color: #f4d47e;
-  background: linear-gradient(145deg, #080808, #24180c, #080808);
+
+  background: linear-gradient(
+    135deg,
+    #050505,
+    #211707,
+    #080808
+  );
+
   border: 2px solid #d6ad55;
-  border-radius: 12px;
+  border-radius: 11px;
+
   box-shadow:
-    0 0 8px rgba(212, 170, 75, 0.7),
-    inset 0 0 12px rgba(212, 170, 75, 0.15);
+    0 0 8px rgba(255,215,120,.45),
+    inset 0 0 10px rgba(214,173,85,.15);
+
+  color: #f5d98d;
+  font-size: clamp(9px, 2vw, 12px);
+  font-weight: 800;
+  line-height: 1.4;
+
   z-index: 5;
 }
 
@@ -483,65 +80,83 @@ tbody tr:hover {
   background: linear-gradient(
     90deg,
     #a87920,
-    #fff1ad,
+    #fff5c4,
     #d5a438,
-    #fff7ce,
+    #fff8d6,
     #a87920
   );
+
   background-size: 250% auto;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
+
   animation: goldShine 3s linear infinite;
   font-weight: 900;
   text-align: center;
 }
 
 .customer-info strong {
-  font-size: clamp(12px, 3vw, 16px);
-  padding-bottom: 5px;
-  border-bottom: 1px solid #c59a43;
   width: 100%;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #b58a3c;
+  font-size: clamp(12px, 2.8vw, 16px);
   overflow-wrap: anywhere;
 }
 
 .customer-info button {
   width: 100%;
-  padding: 5px;
-  border: 1px solid #c9a34e;
-  border-radius: 7px;
-  background: #160f09;
+  box-sizing: border-box;
+  padding: 5px 4px;
+
+  background: linear-gradient(
+    135deg,
+    #17100a,
+    #38240d
+  );
+
   color: #f5d98d;
-  font-size: 10px;
-  font-weight: 800;
+  border: 1px solid #d6ad55;
+  border-radius: 7px;
+
+  font-size: clamp(8px, 1.8vw, 11px);
+  font-weight: 900;
 }
 
 .customer-info button:disabled {
-  opacity: 0.5;
+  opacity: .55;
+  cursor: not-allowed;
 }
+
+/* GOLD SHINE ANIMATION */
 
 @keyframes goldShine {
   0% {
     background-position: 200% center;
   }
+
   100% {
     background-position: -200% center;
   }
-   }
+}
 
+/* FIVE HEART STAMPS */
 
 .heart-stamps {
   position: absolute;
   left: 5%;
-  bottom: 22%;
+  bottom: 36%;
   width: 57%;
+
   display: flex;
   justify-content: space-between;
-  z-index: 1;
+  align-items: center;
+
+  z-index: 2;
 }
 
 .heart-stamps span {
-  font-size: clamp(20px, 5vw, 42px);
+  font-size: clamp(18px, 5vw, 42px);
   color: #e8a0c0;
   text-shadow: 0 2px 5px #5b1838;
 }
@@ -550,171 +165,108 @@ tbody tr:hover {
   color: #ff3f91;
 }
 
+/* QR CODE */
+
 .loyalty-card .qr-code {
   position: absolute;
   right: 5%;
-  bottom: 17%;
+  bottom: 32%;
+
   width: 17%;
   aspect-ratio: 1;
-  background: white;
-  padding: 5px;
-  border-radius: 10px;
-  z-index: 2;
+
+  padding: 4px;
+  box-sizing: border-box;
+
+  background: #fff;
+  border: 2px solid #d6ad55;
+  border-radius: 9px;
+
+  z-index: 4;
 }
 
-
-.loyalty-card .qr-code {
-  right: 5%;
-  bottom: 24%;
-  width: 17%;
+.loyalty-card .qr-code img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
+
+/* REWARD INFORMATION */
 
 .reward-info {
-  bottom: 4%;
+  position: absolute;
   right: 4%;
-  left: auto;
+  bottom: 4%;
+
   width: 30%;
+  box-sizing: border-box;
+
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  color: #f5d98d;
   text-align: center;
-  color: #f3d78b;
-  font-size: 10px;
+  font-size: clamp(8px, 1.8vw, 11px);
+  font-weight: 900;
+
+  z-index: 6;
 }
 
+.reward-info strong {
+  color: #ffe4a0;
+}
 
 .reward-info button {
-  background: var(--gold);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 7px 10px;
-  font-weight: 700;
-  font-size: 11px;
+  width: 100%;
+  padding: 5px 3px;
+
+  color: #f5d98d;
+  background: #17100a;
+
+  border: 1px solid #d6ad55;
+  border-radius: 7px;
+
+  font-size: 10px;
+  font-weight: 900;
 }
+
+/* DISABLED CARD */
 
 .disabled-card-message {
   position: absolute;
-  bottom: 5%;
   right: 5%;
-  color: var(--danger);
-  font-weight: 800;
+  bottom: 5%;
+
+  padding: 6px 10px;
+
+  color: #ffe4a0;
+  background: #17100a;
+
+  border: 1px solid #d6ad55;
+  border-radius: 8px;
+
+  font-weight: 900;
+  z-index: 6;
 }
 
-/* =====================================
-   FOOTER
-===================================== */
+/* SMALL MOBILE SCREENS */
 
-footer {
-  text-align: center;
-  color: #a18d96;
-  padding: 25px;
-  font-size: 13px;
-}
-
-.salon-footer {
-  text-align: center;
-  color: var(--muted);
-  margin-top: 30px;
-}
-
-.salon-footer h3 {
-  color: var(--pink-dark);
-}
-
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
-
-@media (max-width: 768px) {
-  main.dashboard {
-    padding: 12px;
-    margin: 15px auto;
-  }
-
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .stat-card {
-    padding: 15px 8px;
-  }
-
-  .stat-card strong {
-    font-size: 24px;
-  }
-
-  .dashboard .welcome h2 {
-    font-size: 22px;
-  }
-
-  .section-title {
-    font-size: 18px;
-  }
-
-  .dashboard-note {
-    padding: 14px;
-  }
-
-  .loyalty-cards-list {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 480px) {
-  .topbar {
-    padding: 12px;
-  }
-
-  .brand h1 {
-    font-size: 19px;
-  }
-
-  .brand-icon {
-    font-size: 34px;
-  }
-
-  #logoutBtn {
-    padding: 8px 11px;
-    font-size: 11px;
-  }
-
-  main {
-    margin: 25px auto;
-  }
-
-  .welcome h2 {
-    font-size: 30px;
-  }
-
-  .login-card {
-    padding: 25px 18px;
-  }
-
+@media (max-width: 380px) {
   .customer-info {
-    font-size: 10px;
-  }
-
-  .customer-info strong {
-    font-size: 12px;
+    padding: 5px;
+    gap: 3px;
   }
 
   .customer-info button {
-    font-size: 9px;
-    padding: 4px 6px;
+    padding: 4px 2px;
   }
 
-  .reward-info {
-    font-size: 9px;
+  .heart-stamps span {
+    font-size: 20px;
   }
-
-  .reward-info button {
-    font-size: 9px;
-    padding: 5px 7px;
-  }
-
-  .loyalty-card .qr-code {
-    padding: 3px;
-  }
-}
+   }
+     
