@@ -153,55 +153,67 @@ const { data: rewardTransactions, error: rewardError } =
 if (rewardError) throw rewardError;
 
     // إنشاء بطاقات الولاء
-    const loyaltyCardsHTML = loyaltyList.map(card => {
-      const customer = customerList.find(
-        c => c.id === card.customer_id
-      );
-      const earnedRewards = rewardTransactions.filter(
-  t => t.card_id === card.id &&
-       t.transaction_type === 'reward'
-).length;
+const loyaltyCardsHTML = loyaltyList.map(card => {
+  const customer = customerList.find(
+    c => c.id === card.customer_id
+  );
 
-const redeemedRewards = rewardTransactions.filter(
-  t => t.card_id === card.id &&
-       t.transaction_type === 'reward_redeemed'
-).length;
+  const earnedRewards = rewardTransactions.filter(
+    t => t.card_id === card.id &&
+         t.transaction_type === 'reward'
+  ).length;
 
-const pendingRewards = earnedRewards - redeemedRewards;
+  const redeemedRewards = rewardTransactions.filter(
+    t => t.card_id === card.id &&
+         t.transaction_type === 'reward_redeemed'
+  ).length;
 
-      const hearts = [1, 2, 3, 4, 5].map(i =>
-        `<span class="${i <= card.stamps ? 'earned' : ''}">♥</span>`
-      ).join('');
+  const pendingRewards = earnedRewards - redeemedRewards;
 
-      return `
-        <div class="loyalty-card">
-          <div class="customer-info">
-            <strong>${customer?.full_name || 'زبونة'}</strong>
-            <span>عدد الزيارات: ${card.total_visits}</span>
-            <span>الأختام: ${card.stamps} / 5</span>
-          </div>
+  const hearts = [1, 2, 3, 4, 5].map(i =>
+    `<span class="${i <= card.stamps ? 'earned' : ''}">♥</span>`
+  ).join('');
 
-          <div class="heart-stamps">${hearts}</div>
-          <div class="reward-info">
-  <strong>الهدايا المستحقة: ${pendingRewards}</strong>
+  return `
+    <div class="loyalty-card">
+      <div class="customer-info">
+        <strong>${customer?.full_name || 'زبونة'}</strong>
+        <span>عدد الزيارات: ${card.total_visits}</span>
+        <span>الأختام: ${card.stamps} / 5</span>
 
-  ${
-    pendingRewards > 0
-      ? `<button onclick="redeemReward('${card.id}')">
-          🎁 تسليم الهدية
-        </button>`
-      : `<span>لا توجد هدايا مستحقة حاليًا</span>`
-  }
-</div>
+        <button
+          onclick="disableLoyaltyCard('${card.id}')"
+          ${card.is_active ? '' : 'disabled'}>
+          ${card.is_active ? '🔒 تعطيل البطاقة' : '⛔ البطاقة معطلة'}
+        </button>
+      </div>
 
-          <div class="qr-code">
-            <img
-              src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent('https://as-beauty-smart-salon.dzanes990.workers.dev/card.html?token=' + card.qr_token)}"
-              alt="QR Code">
-          </div>
-        </div>
-      `;
-    }).join('');
+      <div class="heart-stamps">${hearts}</div>
+
+      <div class="reward-info">
+        <strong>الهدايا المستحقة: ${pendingRewards}</strong>
+        ${
+          pendingRewards > 0
+            ? `<button onclick="redeemReward('${card.id}')">
+                🎁 تسليم الهدية
+              </button>`
+            : `<span>لا توجد هدايا مستحقة حاليًا</span>`
+        }
+      </div>
+
+      ${
+        card.is_active
+          ? `<div class="qr-code">
+              <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent('https://as-beauty-smart-salon.dzanes990.workers.dev/card.html?token=' + card.qr_token)}"
+                alt="QR Code">
+            </div>`
+          : '<p>هذه البطاقة معطلة</p>'
+      }
+    </div>
+  `;
+}).join('');
+       
 
     // حالات الحجوزات
     const statusNames = {
