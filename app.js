@@ -329,9 +329,27 @@ const hearts = [1, 2, 3, 4, 5].map(number => `
 
         <aside class="loyalty-side-panel">
 
-          <div class="customer-info">
+          
+<div class="customer-info">
 
-            <strong>${customerName}</strong>
+  ${
+    pendingRewards > 0
+      ? `
+        <div class="reward-celebration">
+          <div class="reward-message">
+            🎊 مبروك! 🎊
+          </div>
+          <div class="reward-subtitle">
+            حصلتِ على خدمة مجانية 🎁
+          </div>
+          <div class="reward-confetti">🎉 ✨ 🎊 💖 🌟</div>
+        </div>
+      `
+      : ''
+  }
+
+  <strong>${customerName}</strong>
+  
 
             <span>عدد الزيارات: ${Number(card.total_visits) || 0}</span>
 
