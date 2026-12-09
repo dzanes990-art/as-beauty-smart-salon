@@ -541,9 +541,8 @@ window.updateBookingStatus = async function(bookingId, newStatus) {
 
 // تسليم هدية الولاء
 
-window.disableLoyaltyCard = async function(cardId) {
-  alert('تم الضغط على زر التعطيل. Card ID: ' + cardId);
 
+window.disableLoyaltyCard = async function(cardId) {
   const confirmed = confirm(
     'هل أنتِ متأكدة من تعطيل بطاقة هذه الزبونة؟'
   );
@@ -556,20 +555,22 @@ window.disableLoyaltyCard = async function(cardId) {
       { p_card_id: cardId }
     );
 
-    if (error) {
-      alert('خطأ من قاعدة البيانات: ' + error.message);
-      return;
+    if (error) throw error;
+
+    if (!data?.success) {
+      throw new Error('تعذر تعطيل البطاقة');
     }
 
-    alert('نتيجة العملية: ' + JSON.stringify(data));
-
+    alert('تم تعطيل البطاقة بنجاح 💗');
     await showDashboard();
 
   } catch (error) {
-    alert('خطأ: ' + error.message);
+    alert('تعذر تعطيل البطاقة: ' + error.message);
   }
 };
-{
+
+
+window.redeemReward = async function(cardId) {
   const confirmed = confirm(
     'هل أنتِ متأكدة من تسليم الهدية لهذه الزبونة؟ 🎁'
   );
@@ -579,9 +580,7 @@ window.disableLoyaltyCard = async function(cardId) {
   try {
     const { data, error } = await supabase.rpc(
       'redeem_loyalty_reward',
-      {
-        p_card_id: cardId
-      }
+      { p_card_id: cardId }
     );
 
     if (error) throw error;
@@ -591,10 +590,10 @@ window.disableLoyaltyCard = async function(cardId) {
     }
 
     alert('تم تسجيل تسليم الهدية بنجاح 💗🎁');
-
     await showDashboard();
 
   } catch (error) {
     alert('تعذر تسليم الهدية: ' + error.message);
   }
 };
+
