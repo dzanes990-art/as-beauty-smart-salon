@@ -451,39 +451,57 @@ tbody tr:hover {
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
 }
 
+
 .customer-info {
   position: absolute;
-  top: 5%;
+  top: 4%;
   left: 4%;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  color: #7a244b;
-  font-size: 12px;
-  font-weight: 700;
-  z-index: 2;
-  max-width: 48%;
+  align-items: stretch;
+  gap: 6px;
+  width: 42%;
+  max-width: 250px;
+  box-sizing: border-box;
+  padding: 10px;
+  color: #642442;
+  font-size: clamp(9px, 2.2vw, 12px);
+  font-weight: 800;
+  line-height: 1.5;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid #d5b15d;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+  z-index: 4;
 }
 
 .customer-info strong {
-  font-size: 15px;
-  color: #9b2860;
+  display: block;
+  font-size: clamp(12px, 3vw, 16px);
+  color: #a32460;
   overflow-wrap: anywhere;
+  border-bottom: 1px solid #e8c9d7;
+  padding-bottom: 5px;
 }
 
 .customer-info button {
-  padding: 5px 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 5px;
   border: 1px solid #d8a3b8;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.92);
+  background: #fff5fa;
   color: #7a244b;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: clamp(8px, 1.8vw, 11px);
+  font-weight: 800;
+  line-height: 1.4;
 }
 
 .customer-info button:disabled {
-  opacity: 0.7;
+  opacity: 0.6;
+  cursor: not-allowed;
 }
+
 
 .heart-stamps {
   position: absolute;
