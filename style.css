@@ -774,3 +774,59 @@ textarea {
     transition-duration: .01ms !important;
   }
    }
+/* ==========================================
+   AS BEAUTY - REWARD CELEBRATION
+========================================== */
+
+.reward-celebration {
+  width: 100%;
+  padding: 12px 5px;
+  text-align: center;
+  border: 2px solid #ffd45c;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    #ff3f91,
+    #9b36d5,
+    #f6a623,
+    #e83e8c
+  );
+  background-size: 300% 300%;
+  animation: rewardColors 3s ease infinite;
+  box-shadow: 0 0 18px rgba(255, 190, 50, .5);
+}
+
+.reward-message {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 900;
+  animation: rewardBounce 1s infinite alternate;
+}
+
+.reward-subtitle {
+  color: #fff8d6;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.reward-confetti {
+  margin-top: 7px;
+  font-size: 21px;
+  animation: confettiDance 1.5s infinite;
+}
+
+@keyframes rewardColors {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes rewardBounce {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@keyframes confettiDance {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-5px) rotate(5deg); }
+                                   }
