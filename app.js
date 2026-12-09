@@ -189,9 +189,6 @@ ${
       </button>`
     : ''
 }
-
-
-${
   
         <span>عدد الزيارات: ${card.total_visits}</span>
         <span>الأختام: ${card.stamps} / 5</span>
