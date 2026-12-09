@@ -452,55 +452,57 @@ tbody tr:hover {
 }
 
 
+
 .customer-info {
   position: absolute;
-  top: 4%;
+  top: auto;
+  bottom: 31%;
   left: 4%;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 6px;
+  gap: 5px;
   width: 42%;
   max-width: 250px;
   box-sizing: border-box;
-  padding: 10px;
-  color: #642442;
+  padding: 9px;
+  color: #f3d78b;
+  background: rgba(15, 10, 12, 0.94);
+  border: 2px solid #d6ad55;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
   font-size: clamp(9px, 2.2vw, 12px);
   font-weight: 800;
   line-height: 1.5;
-  background: rgba(255, 255, 255, 0.96);
-  border: 2px solid #d5b15d;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
   z-index: 4;
+  direction: rtl;
 }
 
 .customer-info strong {
-  display: block;
+  color: #ffdc87;
   font-size: clamp(12px, 3vw, 16px);
-  color: #a32460;
   overflow-wrap: anywhere;
-  border-bottom: 1px solid #e8c9d7;
+  border-bottom: 1px solid #b58a3c;
   padding-bottom: 5px;
 }
 
 .customer-info button {
   width: 100%;
   box-sizing: border-box;
-  padding: 7px 5px;
-  border: 1px solid #d8a3b8;
-  border-radius: 8px;
-  background: #fff5fa;
-  color: #7a244b;
+  padding: 6px 4px;
+  border: 1px solid #d6ad55;
+  border-radius: 7px;
+  background: #241719;
+  color: #f5d58b;
   font-size: clamp(8px, 1.8vw, 11px);
   font-weight: 800;
-  line-height: 1.4;
 }
 
 .customer-info button:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
+
 
 
 .heart-stamps {
