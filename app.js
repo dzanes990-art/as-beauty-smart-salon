@@ -813,5 +813,157 @@ async function createBooking(bookingData) {
 // DASHBOARD BUTTON ACTIONS
 // ==========================================
 
+
 async function handleDashboardAction(event) {
-    
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+
+  const action = button.dataset.action;
+  const id = button.dataset.id;
+
+  if (!id) return;
+
+  try {
+    button.disabled = true;
+
+    // تغيير حالة الحجز
+    if (action === 'booking-status') {
+      const newStatus = button.dataset.status;
+
+      const { error } = await supabase
+        .from('bookings')
+        .update({ status: newStatus })
+        .eq('id', id);
+
+      if (error) throw error;
+
+      if (newStatus === 'completed') {
+        const { error: loyaltyError } = await supabase
+          .rpc('add_loyalty_stamp', {
+            p_booking_id: id
+          });
+
+        if (loyaltyError) {
+          alert(
+            'تم إكمال الحجز، لكن تعذرت إضافة ختم الولاء: ' +
+            loyaltyError.message
+          );
+        } else {
+          alert('تم إكمال الحجز وإضافة ختم الولاء 💗');
+        }
+      } else {
+        alert('تم تحديث حالة الحجز بنجاح');
+      }
+
+      await showDashboard();
+      return;
+    }
+
+    // تعطيل بطاقة الولاء
+    if (action === 'disable-card') {
+      const confirmed = confirm(
+        'هل تريد تعطيل بطاقة الولاء هذه؟'
+      );
+
+      if (!confirmed) return;
+
+      const { data, error } = await supabase.rpc(
+        'disable_loyalty_card',
+        { p_card_id: id }
+      );
+
+      if (error) throw error;
+
+      if (!data?.success) {
+        throw new Error('تعذر تعطيل البطاقة');
+      }
+
+      alert('تم تعطيل البطاقة بنجاح 💗');
+      await showDashboard();
+      return;
+    }
+
+    // تسليم الهدية
+    if (action === 'redeem-reward') {
+      const confirmed = confirm(
+        'هل تم تسليم الهدية لهذه الزبونة؟'
+      );
+
+      if (!confirmed) return;
+
+      const { data, error } = await supabase.rpc(
+        'redeem_loyalty_reward',
+        { p_card_id: id }
+      );
+
+      if (error) throw error;
+
+      if (!data?.success) {
+        throw new Error('لم يتم تسجيل تسليم الهدية');
+      }
+
+      alert('تم تسجيل تسليم الهدية بنجاح 🎁');
+      await showDashboard();
+      return;
+    }
+
+    // حذف زبونة
+    if (action === 'delete-customer') {
+      const confirmed = confirm(
+        'تحذير: هل تريد حذف هذه الزبونة نهائياً؟ ' +
+        'سيتم حذف بيانات حجوزاتها وبطاقة ولائها أيضاً.'
+      );
+
+      if (!confirmed) return;
+
+      const { data, error } = await supabase.rpc(
+        'delete_salon_customer',
+        { p_customer_id: id }
+      );
+
+      if (error) throw error;
+
+      if (!data?.success) {
+        throw new Error('لم يتم تأكيد حذف الزبونة');
+      }
+
+      alert('تم حذف الزبونة بنجاح');
+      await showDashboard();
+      return;
+    }
+
+  } catch (error) {
+    showError('حدث خطأ أثناء تنفيذ العملية:', error);
+
+  } finally {
+    if (button.isConnected) {
+      button.disabled = false;
+    }
+  }
+}
+
+// ==========================================
+// LOGOUT
+// ==========================================
+
+async function logout() {
+  try {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) throw error;
+
+    window.location.reload();
+
+  } catch (error) {
+    showError('تعذر تسجيل الخروج:', error);
+  }
+}
+
+// ==========================================
+// PREVENT DUPLICATE EVENT LISTENERS
+// ==========================================
+
+if (app && !app.dataset.actionsBound) {
+  app.dataset.actionsBound = 'true';
+}
+
