@@ -453,56 +453,81 @@ tbody tr:hover {
 
 
 
+
 .customer-info {
   position: absolute;
   top: auto;
-  bottom: 31%;
+  bottom: 4%;
   left: 4%;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 5px;
-  width: 42%;
+  width: 43%;
   max-width: 250px;
   box-sizing: border-box;
-  padding: 9px;
-  color: #f3d78b;
-  background: rgba(15, 10, 12, 0.94);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  direction: rtl;
+  color: #f4d47e;
+  background: linear-gradient(145deg, #080808, #24180c, #080808);
   border: 2px solid #d6ad55;
   border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
-  font-size: clamp(9px, 2.2vw, 12px);
-  font-weight: 800;
-  line-height: 1.5;
-  z-index: 4;
-  direction: rtl;
+  box-shadow:
+    0 0 8px rgba(212, 170, 75, 0.7),
+    inset 0 0 12px rgba(212, 170, 75, 0.15);
+  z-index: 5;
+}
+
+.customer-info strong,
+.customer-info span {
+  background: linear-gradient(
+    90deg,
+    #a87920,
+    #fff1ad,
+    #d5a438,
+    #fff7ce,
+    #a87920
+  );
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: goldShine 3s linear infinite;
+  font-weight: 900;
+  text-align: center;
 }
 
 .customer-info strong {
-  color: #ffdc87;
   font-size: clamp(12px, 3vw, 16px);
-  overflow-wrap: anywhere;
-  border-bottom: 1px solid #b58a3c;
   padding-bottom: 5px;
+  border-bottom: 1px solid #c59a43;
+  width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .customer-info button {
   width: 100%;
-  box-sizing: border-box;
-  padding: 6px 4px;
-  border: 1px solid #d6ad55;
+  padding: 5px;
+  border: 1px solid #c9a34e;
   border-radius: 7px;
-  background: #241719;
-  color: #f5d58b;
-  font-size: clamp(8px, 1.8vw, 11px);
+  background: #160f09;
+  color: #f5d98d;
+  font-size: 10px;
   font-weight: 800;
 }
 
 .customer-info button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
+  opacity: 0.5;
 }
 
+@keyframes goldShine {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+   }
 
 
 .heart-stamps {
@@ -537,25 +562,26 @@ tbody tr:hover {
   z-index: 2;
 }
 
-.loyalty-card .qr-code img {
-  display: block;
-  width: 100%;
-  height: 100%;
+
+.loyalty-card .qr-code {
+  right: 5%;
+  bottom: 24%;
+  width: 17%;
 }
 
 .reward-info {
-  position: absolute;
-  bottom: 3%;
+  bottom: 4%;
   right: 4%;
-  left: 4%;
-  z-index: 3;
+  left: auto;
+  width: 30%;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  color: #7a244b;
-  font-size: 11px;
+  text-align: center;
+  color: #f3d78b;
+  font-size: 10px;
 }
+
 
 .reward-info button {
   background: var(--gold);
