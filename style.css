@@ -1,78 +1,86 @@
 
-/* =====================================
-   AS BEAUTY - LUXURY LOYALTY CARD
-   FINAL DESIGN - BLACK & GOLD
-===================================== */
+/* AS BEAUTY - SIDE BY SIDE LOYALTY DESIGN */
 
 .loyalty-cards-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
   padding: 15px 0;
 }
+
+.loyalty-card-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(115px, 0.85fr);
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  max-width: 750px;
+  margin: 10px auto;
+  direction: ltr;
+}
+
+/* CARD IMAGE */
 
 .loyalty-card {
   position: relative;
   width: 100%;
-  max-width: 600px;
+  min-width: 0;
   aspect-ratio: 3 / 2;
-  margin: 10px auto;
   overflow: hidden;
   box-sizing: border-box;
-  border: 3px solid #d6ad55;
-  border-radius: 20px;
 
-  background-image: url('https://raw.githubusercontent.com/dzanes990-art/as-beauty-smart-salon/main/%25D8%25A8%25D8%25B7%25D8%25A7%25D9%2582%25D8%25A9%2520%25D9%2588%25D9%2584%25D8%25A7%25D8%25%A1%2520%25D9%2581%25D8%25%A7%25D8%25AE%25D8%25B1%25D8%25A9%2520%25D9%2584%25D8%25%B5%25D8%25%A7%25D9%2584%25D9%2588%25D9%2586%2520AS%2520Beauty%20(1).png');
+  background-image: url('https://raw.githubusercontent.com/dzanes990-art/as-beauty-smart-salon/main/%25D8%25A8%25D8%25B7%25D8%25A7%25D9%2582%25D8%25A9%2520%25D9%2588%25D9%2584%25D8%25A7%25D8%25%A1%2520%25D9%2581%25D8%25%A7%25D8%25AE%25D8%25%B1%25D8%25%A9%2520%25D9%2584%25D8%25%B5%25D8%25%A7%25D9%2584%25D9%2588%25D9%2586%2520AS%2520Beauty%20(1).png');
 
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
 
-  box-shadow:
-    0 8px 25px rgba(0,0,0,.2),
-    0 0 12px rgba(214,173,85,.35);
+  border: 3px solid #d6ad55;
+  border-radius: 16px;
+
+  box-shadow: 0 6px 18px rgba(0,0,0,.18);
 }
 
-/* CUSTOMER INFORMATION - BOTTOM PANEL */
+/* CUSTOMER INFORMATION PANEL */
+
+.loyalty-side-panel {
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+}
 
 .customer-info {
-  position: absolute;
-  left: 3%;
-  bottom: 3%;
-  top: auto;
-
-  width: 57%;
-  max-width: none;
+  width: 100%;
   box-sizing: border-box;
 
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 4px;
+  gap: 9px;
 
-  padding: 7px 9px;
+  padding: 10px 7px;
   direction: rtl;
+  text-align: center;
 
   background: linear-gradient(
-    135deg,
-    #050505,
-    #211707,
+    145deg,
+    #080808,
+    #241708,
     #080808
   );
 
   border: 2px solid #d6ad55;
-  border-radius: 11px;
+  border-radius: 13px;
 
   box-shadow:
-    0 0 8px rgba(255,215,120,.45),
-    inset 0 0 10px rgba(214,173,85,.15);
+    0 0 10px rgba(214,173,85,.35),
+    inset 0 0 12px rgba(214,173,85,.12);
 
   color: #f5d98d;
-  font-size: clamp(9px, 2vw, 12px);
+  font-size: clamp(10px, 2vw, 13px);
   font-weight: 800;
-  line-height: 1.4;
-
-  z-index: 5;
+  line-height: 1.5;
 }
 
 .customer-info strong,
@@ -80,7 +88,7 @@
   background: linear-gradient(
     90deg,
     #a87920,
-    #fff5c4,
+    #fff4bd,
     #d5a438,
     #fff8d6,
     #a87920
@@ -93,42 +101,36 @@
 
   animation: goldShine 3s linear infinite;
   font-weight: 900;
-  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .customer-info strong {
-  width: 100%;
-  padding-bottom: 4px;
+  font-size: clamp(12px, 2.7vw, 17px);
+  padding-bottom: 7px;
   border-bottom: 1px solid #b58a3c;
-  font-size: clamp(12px, 2.8vw, 16px);
-  overflow-wrap: anywhere;
+  width: 100%;
 }
 
 .customer-info button {
   width: 100%;
   box-sizing: border-box;
-  padding: 5px 4px;
+  padding: 7px 3px;
 
-  background: linear-gradient(
-    135deg,
-    #17100a,
-    #38240d
-  );
-
+  background: #17100a;
   color: #f5d98d;
+
   border: 1px solid #d6ad55;
   border-radius: 7px;
 
-  font-size: clamp(8px, 1.8vw, 11px);
+  font-size: clamp(9px, 1.8vw, 12px);
   font-weight: 900;
 }
 
 .customer-info button:disabled {
-  opacity: .55;
-  cursor: not-allowed;
+  opacity: .5;
 }
 
-/* GOLD SHINE ANIMATION */
+/* GOLD ANIMATION */
 
 @keyframes goldShine {
   0% {
@@ -140,23 +142,22 @@
   }
 }
 
-/* FIVE HEART STAMPS */
+/* HEART STAMPS */
 
 .heart-stamps {
   position: absolute;
   left: 5%;
-  bottom: 36%;
+  bottom: 22%;
   width: 57%;
 
   display: flex;
   justify-content: space-between;
-  align-items: center;
 
   z-index: 2;
 }
 
 .heart-stamps span {
-  font-size: clamp(18px, 5vw, 42px);
+  font-size: clamp(17px, 4vw, 38px);
   color: #e8a0c0;
   text-shadow: 0 2px 5px #5b1838;
 }
@@ -170,19 +171,17 @@
 .loyalty-card .qr-code {
   position: absolute;
   right: 5%;
-  bottom: 32%;
-
-  width: 17%;
+  bottom: 17%;
+  width: 18%;
   aspect-ratio: 1;
 
-  padding: 4px;
   box-sizing: border-box;
+  padding: 3px;
 
-  background: #fff;
+  background: white;
   border: 2px solid #d6ad55;
-  border-radius: 9px;
-
-  z-index: 4;
+  border-radius: 8px;
+  z-index: 3;
 }
 
 .loyalty-card .qr-code img {
@@ -192,81 +191,37 @@
   object-fit: contain;
 }
 
-/* REWARD INFORMATION */
-
-.reward-info {
-  position: absolute;
-  right: 4%;
-  bottom: 4%;
-
-  width: 30%;
-  box-sizing: border-box;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-
-  color: #f5d98d;
-  text-align: center;
-  font-size: clamp(8px, 1.8vw, 11px);
-  font-weight: 900;
-
-  z-index: 6;
-}
-
-.reward-info strong {
-  color: #ffe4a0;
-}
-
-.reward-info button {
-  width: 100%;
-  padding: 5px 3px;
-
-  color: #f5d98d;
-  background: #17100a;
-
-  border: 1px solid #d6ad55;
-  border-radius: 7px;
-
-  font-size: 10px;
-  font-weight: 900;
-}
-
 /* DISABLED CARD */
 
 .disabled-card-message {
   position: absolute;
   right: 5%;
   bottom: 5%;
+  padding: 5px 8px;
 
-  padding: 6px 10px;
-
-  color: #ffe4a0;
-  background: #17100a;
-
+  background: #080808;
+  color: #f5d98d;
   border: 1px solid #d6ad55;
-  border-radius: 8px;
-
-  font-weight: 900;
-  z-index: 6;
+  border-radius: 7px;
+  z-index: 4;
 }
 
-/* SMALL MOBILE SCREENS */
+/* SMALL MOBILE */
 
 @media (max-width: 380px) {
+  .loyalty-card-layout {
+    grid-template-columns: minmax(0, 1.45fr) minmax(105px, 1fr);
+    gap: 7px;
+  }
+
   .customer-info {
-    padding: 5px;
-    gap: 3px;
+    padding: 7px 5px;
+    gap: 6px;
   }
 
   .customer-info button {
-    padding: 4px 2px;
+    padding: 5px 2px;
+    font-size: 9px;
   }
-
-  .heart-stamps span {
-    font-size: 20px;
-  }
-   }
-     
+     }
+   
