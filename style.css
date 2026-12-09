@@ -719,6 +719,49 @@ textarea {
 }
 
 /* ==========================================
+   MOBILE LOYALTY CARD IMPROVEMENTS
+========================================== */
+
+@media (max-width: 700px) {
+
+  .loyalty-card-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 480px;
+    gap: 12px;
+    margin: 12px auto;
+    direction: ltr;
+  }
+
+  .loyalty-card {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+  }
+
+  .loyalty-side-panel {
+    width: 100%;
+    min-height: 150px;
+  }
+
+  .customer-info {
+    width: 100%;
+    padding: 14px;
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .customer-info strong {
+    font-size: 17px;
+  }
+
+  .customer-info button {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
    ACCESSIBILITY
 ========================================== */
 
@@ -731,5 +774,4 @@ textarea {
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
-    }
-  
+   }
