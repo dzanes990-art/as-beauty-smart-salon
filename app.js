@@ -251,6 +251,7 @@ async function loadDashboardData() {
 // LOYALTY CARDS HTML
 // ==========================================
 
+
 function renderLoyaltyCards(cards, customers, transactions) {
   if (!cards.length) {
     return '<p class="empty-state">لا توجد بطاقات ولاء حالياً</p>';
@@ -300,80 +301,84 @@ function renderLoyaltyCards(cards, customers, transactions) {
       : '';
 
     return `
-      <article class="loyalty-card">
+      <div class="loyalty-card-layout">
 
-        <div class="customer-info">
-          <strong>${customerName}</strong>
+        <article class="loyalty-card">
 
-          <span>
-            عدد الزيارات: ${Number(card.total_visits) || 0}
-          </span>
-
-          <span>
-            الأختام: ${stamps} / 5
-          </span>
+          <div class="heart-stamps">
+            ${hearts}
+          </div>
 
           ${
-            customerId
+            card.is_active && qrUrl
               ? `
-                <button
-                  type="button"
-                  data-action="delete-customer"
-                  data-id="${escapeHTML(customerId)}"
-                  class="danger-button">
-                  🗑️ حذف الزبونة نهائياً
-                </button>
+                <div class="qr-code">
+                  <img src="${escapeHTML(qrUrl)}"
+                       alt="QR Code"
+                       loading="lazy">
+                </div>
               `
-              : ''
+              : '<p class="disabled-card-message">البطاقة معطلة</p>'
           }
 
-          <button
-            type="button"
-            data-action="disable-card"
-            data-id="${escapeHTML(card.id)}"
-            ${card.is_active ? '' : 'disabled'}>
-            ${card.is_active ? '🔒 تعطيل البطاقة' : '⛔ البطاقة معطلة'}
-          </button>
-        </div>
+        </article>
 
-        <div class="heart-stamps">
-          ${hearts}
-        </div>
+        <aside class="loyalty-side-panel">
 
-        <div class="reward-info">
-          <strong>الهدايا المستحقة: ${pendingRewards}</strong>
+          <div class="customer-info">
 
-          ${
-            pendingRewards > 0
-              ? `
-                <button
-                  type="button"
-                  data-action="redeem-reward"
-                  data-id="${escapeHTML(card.id)}">
-                  🎁 تسليم الهدية
-                </button>
-              `
-              : '<span>لا توجد هدايا مستحقة حالياً</span>'
-          }
-        </div>
+            <strong>${customerName}</strong>
 
-        ${
-          card.is_active && qrUrl
-            ? `
-              <div class="qr-code">
-                <img
-                  src="${escapeHTML(qrUrl)}"
-                  alt="QR Code"
-                  loading="lazy">
-              </div>
-            `
-            : '<p class="disabled-card-message">هذه البطاقة معطلة</p>'
-        }
+            <span>عدد الزيارات: ${Number(card.total_visits) || 0}</span>
 
-      </article>
+            <span>الأختام: ${stamps} / 5</span>
+
+            <span>الهدايا المستحقة: ${pendingRewards}</span>
+
+            ${
+              customerId
+                ? `
+                  <button
+                    type="button"
+                    data-action="delete-customer"
+                    data-id="${escapeHTML(customerId)}"
+                    class="danger-button">
+                    🗑️ حذف الزبونة
+                  </button>
+                `
+                : ''
+            }
+
+            <button
+              type="button"
+              data-action="disable-card"
+              data-id="${escapeHTML(card.id)}"
+              ${card.is_active ? '' : 'disabled'}>
+              ${card.is_active ? '🔒 تعطيل البطاقة' : '⛔ البطاقة معطلة'}
+            </button>
+
+            ${
+              pendingRewards > 0
+                ? `
+                  <button
+                    type="button"
+                    data-action="redeem-reward"
+                    data-id="${escapeHTML(card.id)}">
+                    🎁 تسليم الهدية
+                  </button>
+                `
+                : ''
+            }
+
+          </div>
+
+        </aside>
+
+      </div>
     `;
   }).join('');
-}
+                   }
+
 
 // ==========================================
 // BOOKINGS HTML
