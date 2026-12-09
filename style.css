@@ -430,11 +430,10 @@ button:disabled {
 }
 
 .heart-stamps span {
-  font-size: clamp(17px, 4vw, 38px);
+  font-size: clamp(20px, 4.8vw, 42px);
   color: #e8a0c0;
   text-shadow: 0 2px 5px #5b1838;
 }
-
 .heart-stamps .earned {
   color: #ff3f91;
 }
@@ -710,7 +709,7 @@ textarea {
   }
 
   .heart-stamps span {
-    font-size: 18px;
+    font-size: 21px;
   }
 
   .brand h1 {
