@@ -282,9 +282,13 @@ function renderLoyaltyCards(cards, customers, transactions) {
       Math.min(Number(card.stamps) || 0, 5)
     );
 
-    const hearts = [1, 2, 3, 4, 5].map(number => `
-      <span class="${number <= stamps ? 'earned' : ''}">♥</span>
-    `).join('');
+    
+const hearts = [1, 2, 3, 4, 5].map(number => `
+  <span class="${number <= stamps ? 'earned' : 'unearned'}">
+    ${number <= stamps ? '♥' : '♡'}
+  </span>
+`).join('');
+  
 
     const customerName = escapeHTML(
       customer?.full_name || 'زبونة'
