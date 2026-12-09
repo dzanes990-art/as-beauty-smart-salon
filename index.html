@@ -4,26 +4,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <meta name="theme-color" content="#d98ba8">
   <meta name="description" content="AS BEAUTY Smart Salon Management">
+
   <title>AS BEAUTY | Smart Salon</title>
-  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
 
   <div id="app">
+
     <header class="topbar">
       <div class="brand">
         <span class="brand-icon">♡</span>
+
         <div>
           <h1>AS BEAUTY</h1>
           <p>SMART SALON</p>
         </div>
       </div>
-      <button id="languageBtn">FR / AR</button>
     </header>
 
     <main>
+
       <section class="welcome">
         <p>مرحباً بكِ في</p>
         <h2>AS BEAUTY</h2>
@@ -31,32 +40,59 @@
       </section>
 
       <section class="login-card">
+
         <h2>لوحة الإدارة</h2>
+
         <p>تسجيل الدخول لإدارة الصالون</p>
 
         <form id="loginForm">
-          <label for="email">البريد الإلكتروني</label>
-          <input id="email" type="email"
-            placeholder="admin@example.com" required>
 
-          <label for="password">كلمة المرور</label>
-          <input id="password" type="password"
-            placeholder="كلمة المرور" required>
+          <label for="email">
+            البريد الإلكتروني
+          </label>
 
-          <button type="submit">تسجيل الدخول</button>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="admin@example.com"
+            autocomplete="username"
+            required
+          >
+
+          <label for="password">
+            كلمة المرور
+          </label>
+
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="كلمة المرور"
+            autocomplete="current-password"
+            required
+          >
+
+          <button type="submit">
+            تسجيل الدخول
+          </button>
+
         </form>
 
-        <p id="message" role="status"></p>
+        <p id="message" role="status" aria-live="polite"></p>
+
       </section>
+
     </main>
 
     <footer>
       AS BEAUTY © 2026
       <p>Beauty • Confiance • Élégance</p>
     </footer>
+
   </div>
 
-  <script type="module" src="app.js"></script>
+  <script type="module" src="./app.js"></script>
+
 </body>
-            </html>
-            
+</html>
