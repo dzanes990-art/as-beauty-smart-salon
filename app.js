@@ -185,8 +185,11 @@ ${
          onclick="deleteSalonCustomer('${customer.id}', '${(customer.full_name || '').replace(/'/g, "\\'")}')"
          style="background:#b42318;color:white;margin:5px;padding:8px;border:0;border-radius:6px;">
          🗑️ حذف الزبونة نهائيًا
-       </button>`
-    : ''
+       <button
+  onclick="deleteSalonCustomer('${customer.id}')"
+  style="background:#b42318;color:white;margin:5px;padding:8px;border:0;border-radius:6px;">
+  🗑️ حذف الزبونة نهائيًا
+</button>
 }
         <span>عدد الزيارات: ${card.total_visits}</span>
         <span>الأختام: ${card.stamps} / 5</span>
@@ -605,3 +608,29 @@ window.redeemReward = async function(cardId) {
   }
 };
 
+window.deleteSalonCustomer = async function(customerId) {
+  const confirmed = confirm(
+    'تحذير! هل تريد حذف الزبونة نهائيًا مع جميع حجوزاتها وزياراتها وهداياها؟'
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const { data, error } = await supabase.rpc(
+      'delete_salon_customer',
+      { p_customer_id: customerId }
+    );
+
+    if (error) throw error;
+
+    if (!data?.success) {
+      throw new Error('لم يتم تأكيد الحذف');
+    }
+
+    alert('تم حذف الزبونة بنجاح 💗');
+    await showDashboard();
+
+  } catch (error) {
+    alert('خطأ أثناء الحذف: ' + error.message);
+  }
+};
