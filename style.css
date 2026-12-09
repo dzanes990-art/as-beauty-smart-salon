@@ -1,5 +1,269 @@
 
-/* AS BEAUTY - SIDE BY SIDE LOYALTY DESIGN */
+/* ==========================================
+   AS BEAUTY - SMART SALON
+   Complete Luxury Pink / Gold Design
+========================================== */
+
+:root {
+  --pink: #d98ba8;
+  --pink-dark: #a94f76;
+  --pink-light: #fff0f5;
+  --pink-bg: #fff7fa;
+  --gold: #d6ad55;
+  --gold-light: #fff0b8;
+  --gold-dark: #98702b;
+  --text: #654b58;
+  --muted: #987e89;
+  --white: #ffffff;
+  --danger: #b42318;
+  --success: #25845e;
+  --shadow: 0 5px 20px rgba(150, 75, 105, 0.10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--pink-bg);
+  color: var(--text);
+  font-family: "Cairo", Tahoma, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ==========================================
+   TOP BAR
+========================================== */
+
+.topbar {
+  min-height: 76px;
+  padding: 12px 24px;
+  background: var(--white);
+  border-bottom: 2px solid #f1dfc1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  color: var(--gold);
+  font-size: 35px;
+}
+
+.brand h1 {
+  margin: 0;
+  color: var(--pink-dark);
+  font-family: Georgia, serif;
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+.brand p {
+  margin: 0;
+  color: var(--gold-dark);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.topbar button {
+  padding: 9px 17px;
+  border: none;
+  border-radius: 22px;
+  background: var(--pink);
+  color: white;
+  font-weight: 800;
+}
+
+.topbar button:hover {
+  background: var(--pink-dark);
+}
+
+/* ==========================================
+   WELCOME
+========================================== */
+
+.welcome {
+  margin: 25px 20px;
+  padding: 25px 15px;
+  text-align: center;
+  background: linear-gradient(135deg, #fff, #fff0f5);
+  border: 1px solid #f5dce6;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.welcome h2 {
+  margin: 4px 0;
+  color: var(--pink-dark);
+  font-size: 23px;
+}
+
+.welcome p {
+  margin: 5px 0;
+  color: var(--muted);
+}
+
+/* ==========================================
+   LOGIN PAGE
+========================================== */
+
+.login-card {
+  width: min(92%, 460px);
+  margin: 35px auto;
+  padding: 28px;
+  background: white;
+  border: 1px solid #f2dce5;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.login-card h2 {
+  color: var(--pink-dark);
+  margin-top: 0;
+}
+
+.login-card > p {
+  color: var(--muted);
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: right;
+}
+
+.login-card label,
+.booking-section label {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ead5df;
+  border-radius: 10px;
+  background: #fffafd;
+}
+
+.login-card button {
+  margin-top: 12px;
+  padding: 13px;
+  background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 900;
+}
+
+#message {
+  min-height: 22px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   DASHBOARD
+========================================== */
+
+.dashboard {
+  width: 100%;
+  max-width: 1250px;
+  margin: auto;
+  padding: 10px 20px 40px;
+}
+
+.section-title {
+  margin: 30px 0 18px;
+  padding-right: 12px;
+  border-right: 5px solid var(--gold);
+  color: var(--pink-dark);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+/* ==========================================
+   STATISTICS
+========================================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 14px;
+  margin: 15px 0 25px;
+}
+
+.stat-card {
+  min-height: 135px;
+  padding: 18px 10px;
+  background: white;
+  border: 1px solid #f7e6ed;
+  border-bottom: 4px solid var(--gold);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.stat-card span {
+  display: block;
+  font-size: 27px;
+}
+
+.stat-card h3 {
+  margin: 7px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stat-card strong {
+  display: block;
+  color: var(--pink-dark);
+  font-size: 25px;
+  font-weight: 900;
+}
+
+/* ==========================================
+   LOYALTY CARDS LIST
+========================================== */
 
 .loyalty-cards-list {
   display: flex;
@@ -8,9 +272,19 @@
   padding: 15px 0;
 }
 
+.empty-state {
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+  background: white;
+  border-radius: 14px;
+}
+
+/* بطاقة الصورة ولوحة المعلومات بجانبها */
+
 .loyalty-card-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(115px, 0.85fr);
+  grid-template-columns: minmax(0, 1.7fr) minmax(115px, .85fr);
   align-items: stretch;
   gap: 10px;
   width: 100%;
@@ -19,7 +293,9 @@
   direction: ltr;
 }
 
-/* CARD IMAGE */
+/* ==========================================
+   LOYALTY CARD IMAGE
+========================================== */
 
 .loyalty-card {
   position: relative;
@@ -27,21 +303,21 @@
   min-width: 0;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  box-sizing: border-box;
 
-  background-image: url('https://raw.githubusercontent.com/dzanes990-art/as-beauty-smart-salon/main/%25D8%25A8%25D8%25B7%25D8%25A7%25D9%2582%25D8%25A9%2520%25D9%2588%25D9%2584%25D8%25A7%25D8%25%A1%2520%25D9%2581%25D8%25%A7%25D8%25AE%25D8%25%B1%25D8%25%A9%2520%25D9%2584%25D8%25%B5%25D8%25%A7%25D9%2584%25D9%2588%25D9%2586%2520AS%2520Beauty%20(1).png');
+  background-image: url('https://raw.githubusercontent.com/dzanes990-art/as-beauty-smart-salon/main/%25D8%25A8%25D8%25B7%25D8%25A7%25D9%2582%25D8%25A9%2520%25D9%2588%25D9%2584%25D8%25A7%25D8%25%A1%2520%25D9%2581%25D8%25A7%25D8%25%AE%25D8%25B1%25D8%25A9%2520%25D9%2584%25D8%25%B5%25D8%25A7%25D9%2584%25D9%2588%25D9%2586%2520AS%2520Beauty%20(1).png');
 
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
 
-  border: 3px solid #d6ad55;
+  border: 3px solid var(--gold);
   border-radius: 16px;
-
-  box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  box-shadow: 0 7px 20px rgba(0,0,0,.16);
 }
 
-/* CUSTOMER INFORMATION PANEL */
+/* ==========================================
+   CUSTOMER INFORMATION PANEL
+========================================== */
 
 .loyalty-side-panel {
   min-width: 0;
@@ -51,14 +327,12 @@
 
 .customer-info {
   width: 100%;
-  box-sizing: border-box;
-
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 9px;
-
   padding: 10px 7px;
   direction: rtl;
   text-align: center;
@@ -70,14 +344,14 @@
     #080808
   );
 
-  border: 2px solid #d6ad55;
+  border: 2px solid var(--gold);
   border-radius: 13px;
 
   box-shadow:
-    0 0 10px rgba(214,173,85,.35),
-    inset 0 0 12px rgba(214,173,85,.12);
+    0 0 12px rgba(214,173,85,.35),
+    inset 0 0 15px rgba(214,173,85,.12);
 
-  color: #f5d98d;
+  color: var(--gold-light);
   font-size: clamp(10px, 2vw, 13px);
   font-weight: 800;
   line-height: 1.5;
@@ -105,54 +379,54 @@
 }
 
 .customer-info strong {
-  font-size: clamp(12px, 2.7vw, 17px);
-  padding-bottom: 7px;
-  border-bottom: 1px solid #b58a3c;
   width: 100%;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--gold);
+  font-size: clamp(12px, 2.7vw, 17px);
 }
 
 .customer-info button {
   width: 100%;
   box-sizing: border-box;
   padding: 7px 3px;
-
   background: #17100a;
-  color: #f5d98d;
-
-  border: 1px solid #d6ad55;
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
   border-radius: 7px;
-
   font-size: clamp(9px, 1.8vw, 12px);
   font-weight: 900;
+}
+
+.customer-info button:hover {
+  background: #493315;
 }
 
 .customer-info button:disabled {
   opacity: .5;
 }
 
-/* GOLD ANIMATION */
+/* Gold moving shine */
 
 @keyframes goldShine {
   0% {
     background-position: 200% center;
   }
-
   100% {
     background-position: -200% center;
   }
 }
 
-/* HEART STAMPS */
+/* ==========================================
+   HEART STAMPS
+========================================== */
 
 .heart-stamps {
   position: absolute;
   left: 5%;
   bottom: 22%;
   width: 57%;
-
   display: flex;
   justify-content: space-between;
-
   z-index: 2;
 }
 
@@ -166,7 +440,9 @@
   color: #ff3f91;
 }
 
-/* QR CODE */
+/* ==========================================
+   QR CODE
+========================================== */
 
 .loyalty-card .qr-code {
   position: absolute;
@@ -174,12 +450,10 @@
   bottom: 17%;
   width: 18%;
   aspect-ratio: 1;
-
   box-sizing: border-box;
   padding: 3px;
-
   background: white;
-  border: 2px solid #d6ad55;
+  border: 2px solid var(--gold);
   border-radius: 8px;
   z-index: 3;
 }
@@ -191,22 +465,234 @@
   object-fit: contain;
 }
 
-/* DISABLED CARD */
-
 .disabled-card-message {
   position: absolute;
   right: 5%;
   bottom: 5%;
   padding: 5px 8px;
-
   background: #080808;
-  color: #f5d98d;
-  border: 1px solid #d6ad55;
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
   border-radius: 7px;
   z-index: 4;
 }
 
-/* SMALL MOBILE */
+/* ==========================================
+   BOOKINGS TABLE
+========================================== */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dashboard-note {
+  margin: 18px 0;
+  padding: 18px;
+  background: white;
+  border: 1px solid #f5e5ec;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: center;
+  background: white;
+}
+
+thead {
+  background: var(--pink-light);
+}
+
+th {
+  padding: 13px 10px;
+  color: var(--pink-dark);
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+td {
+  padding: 12px 9px;
+  border-top: 1px solid #f0dce5;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+tbody tr:hover {
+  background: #fff9fb;
+}
+
+.booking-actions {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+
+.booking-actions button {
+  padding: 7px 10px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.booking-actions button[data-status="confirmed"] {
+  background: var(--pink);
+}
+
+.booking-actions button[data-status="completed"] {
+  background: var(--success);
+}
+
+.booking-actions button[data-status="cancelled"] {
+  background: var(--danger);
+}
+
+/* ==========================================
+   BOOKING FORM
+========================================== */
+
+.booking-section h3 {
+  margin-top: 0;
+  color: var(--pink-dark);
+  font-size: 19px;
+}
+
+.booking-section form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.booking-section input,
+.booking-section select,
+.booking-section textarea {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  color: var(--text);
+  background: #fffafd;
+  border: 1px solid #ead5df;
+  border-radius: 10px;
+  outline: none;
+}
+
+.booking-section input:focus,
+.booking-section select:focus,
+.booking-section textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(214,173,85,.12);
+}
+
+.booking-section textarea {
+  resize: vertical;
+}
+
+.booking-section button[type="submit"] {
+  min-height: 45px;
+  padding: 11px 18px;
+  background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 900;
+}
+
+.booking-section button[type="submit"]:hover {
+  filter: brightness(.95);
+}
+
+#newCustomerFields {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#newCustomerFields[hidden] {
+  display: none;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer,
+.salon-footer {
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.salon-footer h3 {
+  color: var(--pink-dark);
+  margin-bottom: 5px;
+}
+
+/* ==========================================
+   EMPTY AND GENERAL BUTTONS
+========================================== */
+
+.danger-button {
+  background: var(--danger) !important;
+  color: white !important;
+  border-color: var(--danger) !important;
+}
+
+button:hover {
+  filter: brightness(.96);
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+/* ==========================================
+   RESPONSIVE TABLET
+========================================== */
+
+@media (max-width: 700px) {
+  .dashboard {
+    padding: 8px 12px 30px;
+  }
+
+  .topbar {
+    padding: 10px 14px;
+  }
+
+  .welcome {
+    margin: 18px 8px;
+    padding: 20px 10px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    min-height: 115px;
+    padding: 13px 7px;
+  }
+
+  .section-title {
+    font-size: 17px;
+  }
+
+  .dashboard-note {
+    padding: 10px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
 
 @media (max-width: 380px) {
   .loyalty-card-layout {
@@ -223,5 +709,28 @@
     padding: 5px 2px;
     font-size: 9px;
   }
-     }
-   
+
+  .heart-stamps span {
+    font-size: 18px;
+  }
+
+  .brand h1 {
+    font-size: 20px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+    }
+  
