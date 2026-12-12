@@ -136,6 +136,55 @@
     <button type="button" id="customerRegisterBtn">
       إنشاء حساب جديد
     </button>
+    
+<div id="customerRegisterForm" style="display:none;">
+
+  <h3>إنشاء حساب زبونة جديدة 💗</h3>
+
+  <label for="newCustomerName">الاسم الكامل</label>
+  <input
+    type="text"
+    id="newCustomerName"
+    placeholder="أدخلي اسمك الكامل"
+    autocomplete="name"
+  >
+
+  <label for="newCustomerPhone">رقم الهاتف</label>
+  <input
+    type="tel"
+    id="newCustomerPhone"
+    placeholder="05xxxxxxxx"
+    autocomplete="tel"
+  >
+
+  <label for="newCustomerPassword">كلمة المرور</label>
+  <input
+    type="password"
+    id="newCustomerPassword"
+    placeholder="اختاري كلمة مرور"
+    autocomplete="new-password"
+  >
+
+  <label for="confirmCustomerPassword">تأكيد كلمة المرور</label>
+  <input
+    type="password"
+    id="confirmCustomerPassword"
+    placeholder="أعيدي كتابة كلمة المرور"
+    autocomplete="new-password"
+  >
+
+  <button type="button" id="createCustomerAccountBtn">
+    إنشاء حسابي 💗
+  </button>
+
+  <p id="customerRegisterMessage"></p>
+
+  <button type="button" id="cancelCustomerRegisterBtn">
+    العودة لتسجيل الدخول
+  </button>
+
+</div>
+    
 
     <button type="button" id="customerBackBtn">
       العودة
