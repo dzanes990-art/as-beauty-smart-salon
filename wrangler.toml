@@ -1,0 +1,4 @@
+
+name = "as-beauty-smart-salon"
+main = "worker.js"
+compatibility_date = "2026-12-12"
