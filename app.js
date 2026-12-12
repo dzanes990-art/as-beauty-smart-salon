@@ -994,3 +994,13 @@ if (app && !app.dataset.actionsBound) {
   app.dataset.actionsBound = 'true';
 }
 
+// AS BEAUTY - Customer Portal Button
+
+const customerPortalBtn = document.getElementById('customerPortalBtn');
+
+if (customerPortalBtn) {
+  customerPortalBtn.addEventListener('click', () => {
+    alert('بوابة الزبونات قيد التجهيز 💗');
+  });
+}
+
