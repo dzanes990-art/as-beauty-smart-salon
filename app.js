@@ -1015,3 +1015,31 @@ if (customerBackBtn && customerScreen) {
   });
 }
 
+// AS BEAUTY - Customer QR Page
+
+const customerUrlParams = new URLSearchParams(window.location.search);
+
+if (customerUrlParams.get('page') === 'customer') {
+  const adminPage = document.getElementById('adminPage');
+  const customerScreen = document.getElementById('customerScreen');
+  const customerEntry = document.querySelector('.customer-entry');
+  const customerBackBtn = document.getElementById('customerBackBtn');
+
+  if (adminPage) {
+    adminPage.style.display = 'none';
+  }
+
+  if (customerEntry) {
+    customerEntry.style.display = 'none';
+  }
+
+  if (customerScreen) {
+    customerScreen.style.display = 'block';
+  }
+
+  if (customerBackBtn) {
+    customerBackBtn.style.display = 'none';
+  }
+}
+
+
