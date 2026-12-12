@@ -994,13 +994,24 @@ if (app && !app.dataset.actionsBound) {
   app.dataset.actionsBound = 'true';
 }
 
-// AS BEAUTY - Customer Portal Button
+
+// AS BEAUTY - Customer Portal Navigation
 
 const customerPortalBtn = document.getElementById('customerPortalBtn');
+const customerScreen = document.getElementById('customerScreen');
+const customerBackBtn = document.getElementById('customerBackBtn');
 
-if (customerPortalBtn) {
+if (customerPortalBtn && customerScreen) {
   customerPortalBtn.addEventListener('click', () => {
-    alert('بوابة الزبونات قيد التجهيز 💗');
+    customerScreen.style.display = 'block';
+    customerScreen.scrollIntoView({ behavior: 'smooth' });
+  });
+}
+
+if (customerBackBtn && customerScreen) {
+  customerBackBtn.addEventListener('click', () => {
+    customerScreen.style.display = 'none';
+    customerPortalBtn.scrollIntoView({ behavior: 'smooth' });
   });
 }
 
